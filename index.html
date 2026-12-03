@@ -77,6 +77,49 @@ details.x>ul{margin:0;padding:0 0 4px 20px;font-size:16px;line-height:1.6}
 details.x li{margin:0 0 5px}details.x li:last-child{margin:0}
 .gb>details.d,.gb>details.x{background:var(--panel);padding:2px 12px 6px;border-radius:0 4px 4px 0}
 .trap{margin:6px 0 2px}
+/* visual summaries */
+details.vis{margin:16px 0 4px;border:2px solid var(--ink);border-radius:4px;background:var(--panel)}
+details.vis>summary{font-size:18px;font-weight:800;padding:10px 14px;background:var(--ink);color:var(--bg)}
+details.vis>summary::after{background:var(--bg);border-color:var(--bg)}
+.vb{padding:6px 14px 14px}
+figure.vf{margin:16px 0 0;padding:0}
+figure.vf>figcaption{font-weight:800;font-size:16px;margin:0 0 8px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.cap{font-size:14px;color:var(--mute);margin:8px 0 0}
+.bars{display:grid;gap:6px}
+.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bl{font-weight:600}.bv{font-size:12px;color:var(--mute);min-width:4.5em;text-align:right;white-space:nowrap}
+.bt{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}.bt i{display:block;height:100%;background:var(--ink);border-radius:7px}
+.cards{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:8px}
+.card{background:var(--soft);border:1px solid var(--rule);border-top:3px solid var(--brick);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:14.5px;line-height:1.45}
+.card b{font-size:15px}.card em{font-style:normal;color:var(--mute);font-size:13.5px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fc{background:var(--soft);border:1px solid var(--rule);border-radius:16px;padding:6px 12px;font-size:14px;font-weight:600}
+.ar{color:var(--brick);font-weight:800}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two .col{background:var(--soft);border:1px solid var(--rule);border-left:4px solid var(--ink);border-radius:4px;padding:10px 12px;font-size:14.5px}
+.two .col.alt{border-left-color:var(--brick)}
+.two .col>b{display:block;margin-bottom:6px}.two ul{margin:0;padding-left:18px}.two li{margin:2px 0}
+.two .bars{margin-top:4px}.two .br{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto}
+.mem{margin:18px 0 0;background:var(--okbg);border:1px solid var(--ok);border-radius:4px;padding:12px 14px;font-size:15px;line-height:1.55;display:flex;flex-direction:column;gap:4px}
+.mem b:first-child{color:var(--ok)}
+svg.dia,svg.iplc{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;font-family:inherit}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.g2 .ax{text-align:center;font-size:13px;font-weight:700;color:var(--mute)}
+.g2 .cell{background:var(--soft);border:1px solid var(--rule);border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.g2 .cell:nth-child(3),.g2 .cell:nth-child(4){border-top:3px solid var(--ink)}.g2 .cell:nth-child(5),.g2 .cell:nth-child(6){border-top:3px solid var(--brick)}
+.g2 .cell b{font-size:15px}
+.inco{display:grid;gap:6px;font-size:14px}
+.ih{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-left:calc(13em + 10px);font-size:12px;color:var(--mute);font-weight:600;text-align:center}
+.ir{display:grid;grid-template-columns:13em minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center}
+.ir b{font-size:13.5px}.ir small{grid-column:2;font-size:12.5px;color:var(--mute)}
+.it{height:16px;background:repeating-linear-gradient(90deg,var(--soft) 0 calc(20% - 2px),var(--rule) calc(20% - 2px) 20%);border-radius:3px;overflow:hidden}.it i{display:block;height:100%;background:var(--brick)}
+.pg{display:grid;gap:6px;text-align:center;font-size:14px}
+.pg>div:not(.ar){border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.pgt{background:var(--ink);color:var(--bg)}.pgm{background:var(--soft);border:2px solid var(--brick)}
+.pgs{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;padding:0!important}.pgs>div{background:var(--soft);border:1px solid var(--rule);border-radius:4px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.ar.dn{font-size:18px;line-height:1}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.vb{padding:4px 10px 12px}details.vis>summary{font-size:16px;padding:8px 10px}.cards{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;font-size:13px;gap:6px}.ih{margin-left:0;grid-column:1/-1}.ir{grid-template-columns:minmax(0,1fr)}.ir small{grid-column:1}.ih span{font-size:10.5px}figure.vf>figcaption{font-size:15px}}
 /* exam */
 .ex{background:var(--panel);margin:18px 0;padding:clamp(16px,3vw,32px);border-top:3px solid var(--ink)}
 .ex h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 6px;font-weight:800}
@@ -889,6 +932,106 @@ const GROUPS={
 ]
 };
 
+// Visual summaries per lecture (authored HTML)
+const bar=(rows,unit)=>`<div class="bars">${rows.map(r=>`<div class="br"><span class="bl">${r[0]}</span><span class="bt"><i style="width:${r[1]}%;${r[3]?`background:${r[3]}`:""}"></i></span><span class="bv">${r[2]}</span></div>`).join("")}</div>`;
+const tbl=(head,rows,cls="")=>`<div class="scroll"><table class="${cls}"><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const mem=(t,b)=>`<div class="mem"><b>Memory aid: ${t}</b><span>${b}</span></div>`;
+const fig=(title,body,cap)=>`<figure class="vf"><figcaption>${title}</figcaption>${body}${cap?`<p class="cap">${cap}</p>`:""}</figure>`;
+const flow=(items)=>`<div class="flow">${items.map((x,i)=>`${i?'<span class="ar" aria-hidden="true">→</span>':""}<span class="fc">${x}</span>`).join("")}</div>`;
+const cards=(arr,cols)=>`<div class="cards" style="--c:${cols||arr.length}">${arr.map(c=>`<div class="card"><b>${c[0]}</b><span>${c[1]}</span>${c[2]?`<em>${c[2]}</em>`:""}</div>`).join("")}</div>`;
+
+const VIS={
+8:[
+fig("Three families of entry modes",cards([["Export-based","Make at home or a third country, ship to the market","Indirect exporting, direct exporting, sales office abroad, licensing, franchising"],["Manufacturing-based (foreign direct investment)","Own a production stake in the host country","Joint venture, acquisition, greenfield"],["Relationship-based","Cooperate with local or foreign partners","Contract manufacturing, strategic alliances, countertrade"]],3)),
+fig("The control staircase: commitment rises, flexibility falls",bar([["Indirect export",12,"lowest"],["Direct export",28,""],["Licensing / franchising",44,""],["Contractual arrangements",60,""],["Joint venture",78,""],["Wholly owned subsidiary",100,"highest"]]),"Bar length = control and resource commitment. Flexibility runs the other way. High uncertainty → stay near the top of the list."),
+fig("Indirect exporting at a glance",tbl(["Method","Who acts","How it earns","Lecture example"],[["Domestic purchasing","Foreign buyer comes to you","Buys and exports itself","The Body Shop"],["Export management company or export house","Specialist acts as your export department","Commission (favours quick sellers)","None given"],["Piggybacking","Carrier firm's network carries the rider's goods","Commission = agent; outright purchase = independent distributor","Shell and Union Carbide carrying DuPont in Thailand"],["Consortia","Small firms band together","Shared volume","Phyto Uruguay"]],"stack")),
+fig("Joint venture vs acquisition vs greenfield",tbl(["","Joint venture","Acquisition","Greenfield"],[["What happens","Partners share a newly created entity","Buy an existing company","Build your own plant"],["Biggest plus","Shared risk; gets around ownership limits","Fastest entry, ready channels and customers","Latest technology, best location"],["Biggest risk","Partner conflict (Danone–Wahaha)","Hidden problems: old equipment, overvalued assets","Slow and costly"],["Example","BMW Brilliance; Tata Starbucks","Tata–Jaguar Land Rover; Geely–Volvo","Tesla Shanghai; Dyson Singapore"]])),
+fig("Four forms of countertrade",cards([["Barter","Goods for goods, no cash","Pepsi syrup ↔ Stolichnaya vodka"],["Counterpurchase","Sell, then buy unrelated goods in a separate contract","PepsiCo India buys tomatoes"],["Buy-back","Paid with the plant's own output","Salt or chemical plant"],["Offset","Local sourcing, investment or assembly","Brazil's Swedish jets"]],4)),
+mem("I.D.S.L.F, then J.A.G, then C.S.C","Export-based: <b>I</b>ndirect, <b>D</b>irect, <b>S</b>ales office, <b>L</b>icensing, <b>F</b>ranchising. Manufacturing-based: <b>J</b>oint venture, <b>A</b>cquisition, <b>G</b>reenfield (\"JAG\"). Relationship-based: <b>C</b>ontract manufacturing, <b>S</b>trategic alliances, <b>C</b>ountertrade. Countertrade order: <b>B</b>arter, <b>C</b>ounterpurchase, <b>B</b>uy-back, <b>O</b>ffset: \"<i>Better Count Before Offering</i>.\"")
+].join(""),
+
+9:[
+fig("Porter's national diamond",`<svg class="dia" viewBox="0 0 360 300" role="img" aria-label="Porter's diamond">
+<polygon points="180,40 320,150 180,260 40,150" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/>
+<line x1="180" y1="40" x2="180" y2="260" stroke="var(--rule)"/><line x1="40" y1="150" x2="320" y2="150" stroke="var(--rule)"/>
+<g font-size="12.5" font-weight="700" fill="var(--ink)" text-anchor="middle">
+<rect x="105" y="18" width="150" height="40" rx="4" fill="var(--panel)" stroke="var(--ink)"/><text x="180" y="35">Firm strategy, structure</text><text x="180" y="50">and rivalry</text>
+<rect x="6" y="130" width="96" height="40" rx="4" fill="var(--panel)" stroke="var(--ink)"/><text x="54" y="147">Factor</text><text x="54" y="162">conditions</text>
+<rect x="258" y="130" width="96" height="40" rx="4" fill="var(--panel)" stroke="var(--ink)"/><text x="306" y="147">Demand</text><text x="306" y="162">conditions</text>
+<rect x="105" y="242" width="150" height="40" rx="4" fill="var(--panel)" stroke="var(--ink)"/><text x="180" y="259">Related and</text><text x="180" y="274">supporting industries</text>
+</g>
+<g font-size="12" font-weight="700" fill="var(--brick)" text-anchor="middle"><text x="52" y="44">Chance</text><text x="308" y="44">Government</text></g>
+<g stroke="var(--brick)" stroke-dasharray="4 3" fill="none"><path d="M52 52 L100 110"/><path d="M308 52 L260 110"/></g>
+</svg>`,"Four determinants (black) and two external variables (red). Domestic rivalry is the most powerful influence; government cannot create advantage."),
+fig("Factor mobility: the less mobile, the more enduring the advantage",bar([["Climate",10,"least mobile"],["Physical infrastructure",24,""],["Natural resources",38,""],["Educational system",52,""],["Human resources",66,""],["Technological infrastructure",82,""],["Capital",100,"most mobile",""]])),
+fig("Generic strategies grid",`<div class="g2"><div class="ax">Low cost</div><div class="ax">Differentiation</div>
+<div class="cell"><b>Cost leadership</b><span>Broad market · Amazon, IKEA flat pack</span></div><div class="cell"><b>Differentiation</b><span>Broad market · Apple, Tesla</span></div>
+<div class="cell"><b>Cost focus</b><span>Narrow target · IKEA ("market is finite")</span></div><div class="cell"><b>Focused differentiation</b><span>Narrow target · Rolex Submariner</span></div></div>`,"Top row = broad market; bottom row = narrow target."),
+fig("Red ocean vs blue ocean",tbl(["","Red ocean","Blue ocean"],[["Market space","Known, frequently accessed","Uncontested, created"],["Competitors","Known","Not yet structured"],["Competes on","Price, quality, service","Value innovation (low cost + differentiation at once)"],["Profit pool","Shrinking","New demand"],["Example","Console war on graphics","Nintendo Wii; The Body Shop"]])),
+mem("Five Dancers Run Swiftly while Chance and Government watch","<b>F</b>actor conditions, <b>D</b>emand conditions, <b>R</b>elated and supporting industries, <b>S</b>trategy/structure/rivalry; <b>C</b>hance and <b>G</b>overnment stand outside. Factor resources: \"<i>Happy People Know Capital Investments</i>\" = <b>H</b>uman, <b>P</b>hysical, <b>K</b>nowledge, <b>C</b>apital, <b>I</b>nfrastructure. Kim and Mauborgne: <b>150</b> moves, <b>100+</b> years, <b>30</b> industries.")
+].join(""),
+
+10:[
+fig("International product trade cycle: who exports over time",`<svg class="iplc" viewBox="0 0 380 240" role="img" aria-label="Trade cycle chart">
+<line x1="62" y1="115" x2="370" y2="115" stroke="var(--ink)" stroke-width="1.5"/><line x1="62" y1="16" x2="62" y2="205" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="56" y="26" font-size="11" font-weight="700" fill="var(--mute)" text-anchor="end">Exports</text><text x="56" y="119" font-size="11" fill="var(--mute)" text-anchor="end">0</text><text x="56" y="205" font-size="11" font-weight="700" fill="var(--mute)" text-anchor="end">Imports</text>
+<line x1="165" y1="16" x2="165" y2="205" stroke="var(--rule)" stroke-dasharray="3 3"/><line x1="268" y1="16" x2="268" y2="205" stroke="var(--rule)" stroke-dasharray="3 3"/>
+<g font-size="11" font-weight="700" fill="var(--mute)" text-anchor="middle"><text x="113" y="224">Phase 1</text><text x="216" y="224">Phase 2</text><text x="319" y="224">Phase 3</text></g>
+<path d="M62 115 C100 40,140 35,172 60 S255 150,370 185" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<path d="M62 130 C120 135,175 110,215 70 S300 90,370 135" fill="none" stroke="var(--brick)" stroke-width="3" stroke-dasharray="7 4"/>
+<path d="M62 140 C160 150,225 150,275 110 S345 50,370 42" fill="none" stroke="var(--ok)" stroke-width="3"/>
+<g font-size="11" font-weight="700" text-anchor="end"><text x="366" y="202" fill="var(--ink)">High-income</text><text x="366" y="156" fill="var(--brick)">Middle-income</text><text x="352" y="34" fill="var(--ok)">Low-income</text></g>
+</svg>`,"Phase 1: innovator (high-income) exports. Phase 2: production starts abroad (Japan → South Korea for recorders). Phase 3: low-income countries export; the innovator imports (Japan, 1996)."),
+fig("How the innovator fights back: the 4 policies",tbl(["Policy","Rule to remember","Lecture example"],[["Product","Cut cost, drop unvalued features, go sophisticated at maturity, set the industry standard","Chrysler Neon; Netflix; Android"],["Price","Premium first → lower later → premium only with top quality","iPhone 2007; Tesla cuts"],["Promotion","Non-price, high-quality image from day one; never a commodity","Vitamix; Aprica; Hermès"],["Distribution","Strong dealers; invite the enemy in; specialize; add features and services","Coca-Cola; BYD Toyota; Apple; Nike"]],"stack")),
+fig("Mandatory vs optional adaptation",`<div class="two"><div class="col"><b>Mandatory (must change)</b><ul><li>Government regulation (Indonesia 40% local content; European Union allergens)</li><li>Electrical current standards</li><li>Measurement systems</li><li>Operating systems (television standards)</li></ul></div><div class="col alt"><b>Optional (marketer chooses)</b><ul><li>Physical distribution</li><li>Local use conditions: climate, space (Sears refrigerators)</li><li>Demographics and appearance (Levi's inseams)</li><li>User's habits (Whirlpool Sari Cycle)</li><li>Price and income (iPhone Special Edition)</li><li>Culture: most arbitrary yet most important (Kodak skin tones)</li></ul></div></div>`),
+fig("The three T's of brand names",tbl(["Approach","What you do","Remember it as"],[["Translation","Convert the name directly into the local language","Same meaning, new words; hard with ideographic scripts"],["Transliteration","Test that the name means the same abroad","Coca-Cola = \"tasty and happy\""],["Transparency","Invent a meaningless name","No meaning, no problem"]],"stack")),
+mem("Branding prerequisite = consistency, not perfection","Quality and quantity must be <b>consistent</b>, not the best or the biggest. Optional modification drivers, in lecture order: \"<i>Please Let Dad Use Pa's Car</i>\" = <b>P</b>hysical distribution, <b>L</b>ocal use conditions, <b>D</b>emographics, <b>U</b>ser habits, <b>P</b>rice, <b>C</b>ulture.")
+].join(""),
+
+11:[
+fig("Top services exporters and importers, 2026 (US$ billion)",`<div class="two"><div class="col"><b>Exporters</b>${bar([["United States",100,"1,200"],["United Kingdom",60,"718"],["Ireland",47,"565"],["China",42,"508"],["India",27,"328"]])}</div><div class="col alt"><b>Importers</b>${bar([["United States",76,"910"],["China",52,"624","var(--brick)"],["Germany",33,"400","var(--brick)"],["Ireland",32,"380","var(--brick)"],["United Kingdom",29,"350","var(--brick)"]])}</div></div>`,"Bars use one scale (US$1.2 trillion = full width). The United Kingdom is 2nd in exports but 5th in imports; China is 2nd in imports but 4th in exports."),
+fig("Why services grow: Engel's law",flow(["Income rises","Smaller share on basic goods","Larger share on services","Economy becomes service-oriented (United States ≈ 80%)"])),
+fig("Five issues in services exports",cards([["Delivery","Can be inbound: the customer comes to you","Tourism, education"],["Infrastructure","Needs airports, resorts, telecommunications","Call centres"],["Protectionism","Sector seen as strategic or cultural","North Korea tourist limits"],["Economies of location","Concentrate jointly demanded services","Singapore, Tokyo, London finance"],["Quantifying","Intangible, embedded, variable location","Hard to measure volume"]],5)),
+fig("Culture in the service encounter",tbl(["Dimension","What it does to service","Example"],[["High uncertainty avoidance","Customer wants more control","Detailed explanations, guarantees"],["High-context culture","Staff respond to customer wishes","Flexible Asian check-in staff"],["Low-context culture","Staff follow management directives","United States staff citing rules"]],"stack")),
+mem("D.I.P.E.Q","Issues in services exports: \"<i>Did I Pay Extra, Quickly?</i>\" = <b>D</b>elivery, <b>I</b>nfrastructure, <b>P</b>rotectionism, <b>E</b>conomies of location, <b>Q</b>uantifying. Entry rule: service firms prefer <b>full control</b>; low asset specificity → shared control.")
+].join(""),
+
+12:[
+fig("Six factors shaping the communication situation",cards([["Language","Words mean different things","Vauxhall Nova = \"no go\""],["Economic","Radio over television; low literacy","India ~99% radio access"],["Sociocultural","Symbols and colours","White = grief in Asia"],["Media infrastructure","Availability, reach, cost","Argentina 12-minute cap; China app ban"],["Legal and regulatory","What may be advertised","São Paulo Clean City Law"],["Competitive","Rivals' number and tactics","Uber vs Grab and Gojek"]],3),"Watch the traps: India's radio is <b>economic</b>; Argentina's ad cap is <b>media infrastructure</b>."),
+fig("Halo construct vs summary construct",`<div class="two"><div class="col"><b>Halo (unfamiliar consumers)</b>${flow(["Country image","Beliefs","Attitude to product"])}</div><div class="col alt"><b>Summary (experienced consumers)</b>${flow(["Product experience","Beliefs and attitudes","Image of the country"])}</div></div>`),
+fig("Seven ways to signal country of origin",tbl(["Way","Example"],[["Brand name","Alitalia"],["Name that sounds like the language","Lamborghini, Toyota"],["Manufacturer's name","Nippon Steel"],["Logo or package","Qantas kangaroo"],["Images","Beret and baguette"],["Personalities","BTS' Jin for Laneige"],["Geographic association","Fiji Water"]])),
+fig("Special forms of communication",tbl(["Form","Why use it","Example"],[["Direct marketing","Credit cards, busy dual-income families, targeted cable and satellite, internet","Nike and Adidas on sports channels"],["Event sponsorship","Works where advertising is banned","Tobacco firms' Hong Kong–Beijing rally"],["Product placement","Brand inside entertainment","Heineken in Skyfall (US$45 million)"]],"stack")),
+mem("Lazy Elephants Sing; Monkeys Love Coconuts","Six factors in order: <b>L</b>anguage, <b>E</b>conomic, <b>S</b>ociocultural, <b>M</b>edia infrastructure, <b>L</b>egal and regulatory, <b>C</b>ompetitive. Standardization works best for <b>luxury goods</b> and the <b>youth market</b>.")
+].join(""),
+
+13:[
+fig("The physical distribution chain",flow(["Factory","Road to port or airport","Ship or plane","Destination country","Road to customer"]),"Time in transit is a hidden cost: the hosiery-machine case paid US$224 by air vs US$37.80 by sea and still came out ahead."),
+fig("Four determinants of channel decisions",cards([["Customer","Number, location, income, habits","More customers → more intermediaries (Japan)"],["Product","Perishability, unit price, bulk, complexity","High price → own sales force; bulky → fewer handoffs"],["Environmental","Geography, lifestyle, law and practice","China's sky roads; United States supermarkets"],["Middleman","Cherry picking","Apple Retail Stores; Nike back to wholesalers"]],4)),
+fig("Product type → what matters most in the channel",tbl(["Product type","Critical channel factor"],[["Perishable","Form utility and freshness control"],["High unit price","Company sales force"],["Bulky (soft drinks, beer)","Short distances, few handoffs"],["Basic industrial","Transportation and warehousing"],["Sophisticated industrial","Direct selling and servicing"],["Durable consumer goods","Durability and ease of servicing"]])),
+fig("Terminating a middleman: Colombia vs European Union",tbl(["","Colombia","European Union (without cause)"],[["Formula","1/12 of average annual commission","One year's commission (cap)"],["Averaging period","Last 3 years","Previous 5 years"],["Multiplied by","Total years of the contract","Not multiplied"]])),
+fig("Six reactions to gray markets",tbl(["Reaction","Type","Example"],[["Do nothing","Passive","Hope exchange rates fix it"],["Legal redress","Legal","Seiko vs Alexander's; Duracell overturned"],["Change product","Marketing mix (proactive)","Olympus United States-only camera"],["Change price","Marketing mix (proactive)","Canon A-1: US$396 → US$362"],["Cut costs","Reactive, dangerous","Hasselblad cut US$100,000 of ads"],["Modify channel relations","Coercion or incentive","Vivitar threat; Seiko incentive"]],"stack")),
+mem("Customers Prefer Easy Malls","Channel determinants: <b>C</b>ustomer, <b>P</b>roduct, <b>E</b>nvironmental, <b>M</b>iddleman. Standardize the <b>process</b>, not the <b>program</b>. Gray goods are <b>genuine</b>, not fake.")
+].join(""),
+
+14:[
+fig("Delivery terms: where the seller's responsibility stops",`<div class="inco"><div class="ih"><span>Factory</span><span>Alongside ship</span><span>On board</span><span>Destination port</span><span>Import dock, duty paid</span></div>
+${[["EXW (Ex Works)",1,"Buyer pays everything from the factory"],["FAS (Free Alongside Ship)",2,"Buyer pays loading"],["FOB (Free On Board)",3,"Buyer pays freight"],["C&F (Cost and Freight)",4,"Seller pays freight; buyer insures"],["CIF (Cost, Insurance and Freight)",4,"Seller pays freight and insurance; risk passes at ship's rail"],["Ex dock",5,"Seller pays everything incl. import duty"]].map(r=>`<div class="ir"><b>${r[0]}</b><div class="it"><i style="width:${r[1]*20}%"></i></div><small>${r[2]}</small></div>`).join("")}</div>`,"The bar shows how far the seller pays. Seller's burden grows down the list."),
+fig("Payment terms: risk ladder from the seller's side",bar([["Cash in advance",8,"safest",'var(--ok)'],["Confirmed letter of credit",22,""],["Letter of credit",36,""],["Documents against payment",50,""],["Documents against acceptance",64,""],["Open account",80,""],["Consignment",100,"riskiest",'var(--brick)']]),"For the buyer, read it upside down: consignment is best, cash in advance is worst."),
+fig("Three types of dumping",tbl(["Type","How permanent","Purpose","Example"],[["Sporadic","Least","Dump excess stock abroad, avoid home price war","Asian farmers' small chickens"],["Predatory","More","Lose money to kill rivals, then raise prices","Steel; Uber and Lyft"],["Persistent","Most","Always cheaper in one market","Japanese electronics in the United States"]],"stack")),
+fig("Skimming vs penetration",tbl(["","Skimming","Penetration"],[["Objective","Profit-based","Sales-based"],["Price path","High first, then lower","Low from the start"],["Needs","Buyers willing to pay a premium","Mass market, price-sensitive buyers, economies of scale"],["Risk","Small share, local rivals, gray markets","Thin margins"],["Example","Apple iPhone","Xiaomi in India"]])),
+mem("Can Carla Lend Dad A Old Car?","Payment ladder, safest to riskiest for the seller: <b>C</b>ash in advance, <b>C</b>onfirmed letter of credit, <b>L</b>etter of credit, <b>D</b>ocuments against payment, documents against <b>A</b>cceptance, <b>O</b>pen account, <b>C</b>onsignment. Currency rule: <b>seller bills strong, buyer pays weak</b>. International-only factors: <b>exchange rate, tariffs, culture</b>.")
+].join(""),
+
+15:[
+fig("Procter & Gamble: think globally, act locally",`<div class="pg"><div class="pgt"><b>Global Business Units</b><span>Think globally · customers react the same worldwide · own formulation (Fabric & Home Care)</span></div><div class="ar dn" aria-hidden="true">↓</div><div class="pgm"><b>Market Development Organizations</b><span>Act locally · preferences differ, heavy competition · powders in Asia, pods in North America</span></div><div class="pgs"><div><b>Global Business Services</b><span>Business technology services</span></div><div><b>Corporate Functions</b><span>Maintain quality</span></div></div></div>`),
+fig("Locus of decision",flow(["Corporate headquarters","International headquarters","Regional level (several countries)","National level (one country)","Local level"]),"A tactical decision for several countries goes to the regional level; for one country, the national level."),
+fig("Centralization vs decentralization",tbl(["","Centralization","Decentralization"],[["Strength","Experts in one place; high control; central records","Local managers with full responsibility, close to market"],["Weakness","Slower local response","Partial loss of control; managers lack a broad company view"],["Trend","Moving away","Common direction of all firms today"]])),
+fig("Leaders and their tools",tbl(["Leader or firm","Tool","Remember"],[["Percy Barnevik, ABB (Asea Brown Boveri)","55-page manual","\"Very, very difficult to copy\""],["Robert Haas, Levi Strauss","Aspirations statement","Ethics as the trump card"],["Jack Welch, General Electric","Mirror test","Proud of what you do?"],["Johnson & Johnson","Our Credo (1945)","Dozens of languages"]],"stack")),
+fig("Three forces resisting globalization",cards([["Cultural imperialism","Fear of local culture being replaced","French backlash against McDonald's"],["Job loss","Offshoring and outsourcing","United States furniture industry"],["Distrust of institutions","Global bodies seen as unfair","Anti–World Trade Organization protests, Hong Kong"]],3)),
+mem("Single locus, Functional focus, Simple line","The three factors sought regardless of structure. The three patterns: <b>C</b>entralized, <b>R</b>egionalized, <b>D</b>ecentralized; the trend is toward <b>D</b>. Corporate social responsibility puzzle: \"<b>Which society?</b>\"")
+].join("")
+};
+
 const TITLES={8:"Global market entry strategies",9:"Strategic elements and national competitive advantage",10:"Global product and brand decisions",11:"Global services marketing",12:"Global marketing communications decisions",13:"Global marketing channels and distribution",14:"Global pricing decisions",15:"Leading, organizing and controlling the global marketing effort"};
 const SHORT={8:"Entry strategies",9:"Competitive advantage",10:"Product & brand",11:"Services",12:"Communications",13:"Channels",14:"Pricing",15:"Organizing"};
 const $=s=>document.querySelector(s);
@@ -914,6 +1057,7 @@ ${f?bodyOf(f):""}${kids.map(k=>`<details class="s"><summary><span class="st">${k
 <h2><span>${l}</span> ${TITLES[l]}</h2>
 <p class="lead">${N.lead}</p>${N.trivia?`<p class="lead">${N.trivia}</p>`:""}
 <p class="legend">Heading → subcategory → sub-subcategory → definition and examples. Tap any line to open or close it.</p>
+<details class="vis" open><summary><span class="st">Visual summary and memory aids</span></summary><div class="vb">${VIS[l]||""}</div></details>
 <div class="tools"><button class="btn" data-act="open">Expand all</button><button class="btn" data-act="outline">Outline only</button><button class="btn" data-act="close">Collapse all</button></div>
 ${hs}
 </section></div>`}).join("");
