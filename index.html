@@ -18,24 +18,25 @@ LAYOUT: header, sticky lecture tabs, notes column, exam with its own score bar
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:150px}
+html{scroll-padding-top:calc(var(--tb,72px) + 70px)}
+
 .wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
 header{padding:32px 0 16px;border-bottom:4px solid var(--ink)}
 h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance;font-weight:800}
 .sub{color:var(--mute);margin:0;max-width:70ch}
 .tabbar{position:sticky;top:0;z-index:8;background:var(--bg);border-bottom:1px solid var(--rule)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
-.tab{flex:none;font:inherit;font-size:14px;font-weight:700;padding:8px 14px;min-height:44px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer;border-radius:2px;text-align:left;line-height:1.2}
+.tab{flex:none;font:inherit;font-size:14px;font-weight:700;padding:7px 12px;min-height:44px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer;border-radius:2px;text-align:left;line-height:1.2}
 .tab small{display:block;font-weight:500;font-size:13px;color:inherit;opacity:.8}
 .tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
-.jump{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
 .jump a{font-size:14px;font-weight:600;color:var(--ink);padding:8px 12px;border:1px solid var(--rule);background:var(--panel);text-decoration:none;border-radius:2px}
-section.lec{background:var(--panel);margin:18px 0;padding:clamp(18px,3vw,34px);border-top:3px solid var(--ink)}
+section.lec{background:var(--panel);margin:18px 0;padding:clamp(16px,3vw,32px);border-top:3px solid var(--ink)}
 .lec h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 6px;font-weight:800}
 .lec h2 span,.ex h2 span{color:var(--brick)}
 .lec h3{font-size:19px;margin:24px 0 6px;font-weight:700;border-bottom:1px solid var(--rule);padding-bottom:4px}
-.lec p.lead{color:var(--mute);margin:0 0 6px}
+.lec p.lead{color:var(--mute);margin:0 0 8px;max-width:72ch}
 .lec ul{margin:6px 0;padding-left:1.2em}.lec li{margin:3px 0}
 b.k{font-weight:700}
 .trap{background:var(--badbg);border-left:4px solid var(--brick);padding:10px 14px;margin:14px 0;font-size:15px}
@@ -44,10 +45,42 @@ table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
 th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
 th{border-bottom:2px solid var(--ink);font-weight:700;font-size:14px}
 .scroll{overflow-x:auto}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px}
+.legend{font-size:14px;color:var(--mute);margin:8px 0 0}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .st{flex:1;min-width:0}
+summary .cnt{flex:none;white-space:nowrap;font-size:12px;font-weight:600;color:var(--mute);background:var(--bg);padding:2px 8px;border-radius:10px}
+summary::after{content:"+";flex:none;width:24px;height:24px;display:grid;place-items:center;font-weight:800;font-size:16px;line-height:1;color:var(--brick);border:1px solid var(--rule);border-radius:50%;background:var(--panel)}
+details[open]>summary::after{content:"−"}
+/* level 1: heading */
+details.h{border-top:2px solid var(--ink);margin-top:14px}
+details.h>summary{font-size:clamp(18px,2.2vw,21px);font-weight:800;line-height:1.25;padding:12px 0}
+.hb{padding:0 0 6px}
+.hint{font-size:15px;color:var(--mute);margin:0 0 10px}
+/* level 2: subcategory */
+details.g{background:var(--soft);border:1px solid var(--rule);border-radius:4px;margin:8px 0}
+details.g>summary{font-size:17px;font-weight:700;line-height:1.3;padding:10px 12px}
+.gb{padding:0 12px 12px}
+/* level 3: sub-subcategory */
+details.s{background:var(--panel);border:1px solid var(--rule);border-radius:4px;margin:8px 0}
+details.s>summary{font-size:16px;font-weight:700;line-height:1.3;padding:9px 12px;min-height:42px}
+details.s>summary::after{width:22px;height:22px;font-size:15px}
+.sb{padding:0 12px 10px}
+/* level 4: definition and examples */
+details.d,details.x{margin:6px 0 8px;border-left:3px solid var(--ink);padding-left:12px}
+details.x{border-left-color:var(--brick)}
+details.d>summary,details.x>summary{font-size:13px;font-weight:700;color:var(--mute);min-height:32px;padding:4px 0}
+details.d>summary::after,details.x>summary::after{width:20px;height:20px;font-size:14px}
+details.d>div{font-size:16px;line-height:1.6;padding:0 0 4px}
+details.x>ul{margin:0;padding:0 0 4px 20px;font-size:16px;line-height:1.6}
+details.x li{margin:0 0 5px}details.x li:last-child{margin:0}
+.gb>details.d,.gb>details.x{background:var(--panel);padding:2px 12px 6px;border-radius:0 4px 4px 0}
+.trap{margin:6px 0 2px}
 /* exam */
-.ex{margin:30px 0 10px}
-.ex h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 6px;font-weight:800;padding-top:16px;border-top:4px solid var(--ink)}
-.bar{position:sticky;top:66px;z-index:6;background:var(--bg);border-bottom:2px solid var(--ink);padding:10px 0;margin-top:10px}
+.ex{background:var(--panel);margin:18px 0;padding:clamp(16px,3vw,32px);border-top:3px solid var(--ink)}
+.ex h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 6px;font-weight:800}
+.bar{position:sticky;top:var(--tb,72px);z-index:6;background:var(--panel);border-bottom:2px solid var(--ink);padding:12px 0 10px;margin-top:12px}
 .score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .big{font-size:clamp(26px,4vw,38px);font-weight:800;line-height:1}
 .meter{height:8px;background:var(--rule);margin-top:8px}.meter i{display:block;height:100%;background:var(--brick);width:0;transition:width .3s}
@@ -55,26 +88,28 @@ th{border-bottom:2px solid var(--ink);font-weight:700;font-size:14px}
 .btn{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer;border-radius:2px}
 .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .btn.alt{background:var(--brick);border-color:var(--brick);color:#fff}
-.part{font-size:20px;font-weight:800;margin:26px 0 4px}
+.part{font-size:20px;font-weight:800;margin:24px 0 6px;padding-top:12px;border-top:2px solid var(--ink)}
 .part small{font-weight:500;color:var(--mute);font-size:15px;margin-left:6px}
-.q{background:var(--panel);margin:12px 0;padding:16px clamp(14px,2.6vw,24px);border-left:4px solid var(--rule)}
+.q{background:var(--soft);margin:10px 0;padding:14px 16px;border:1px solid var(--rule);border-left:4px solid var(--rule);border-radius:3px}
 .q.right{border-left-color:var(--ok)}.q.wrong{border-left-color:var(--brick)}
 .qh{font-size:13px;color:var(--mute);margin-bottom:4px}
-.qt{font-weight:600;font-size:17px;margin:0 0 10px}
+.qt{font-weight:600;font-size:17px;line-height:1.45;margin:0 0 10px}
 .opts.tf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.opt{display:flex;gap:10px;width:100%;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--rule);padding:10px 12px;margin:6px 0;cursor:pointer;border-radius:2px;min-height:44px}
+.opt{background:var(--panel)!important;display:flex;gap:10px;width:100%;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--rule);padding:10px 12px;margin:6px 0;cursor:pointer;border-radius:2px;min-height:44px}
 .tf .opt{margin:0;justify-content:center;font-weight:700}
 .opt:hover:not(:disabled){border-color:var(--ink)}
 .opt .l{font-weight:800;flex:none;width:1.4em}
 .opt:disabled{cursor:default}
-.opt.c{background:var(--okbg);border-color:var(--ok)}
-.opt.x{background:var(--badbg);border-color:var(--brick)}
-.exp{font-size:15px;margin-top:10px;padding:10px 12px;background:var(--soft);border-left:3px solid var(--ink)}
+.opt.c{background:var(--okbg)!important;border-color:var(--ok)}
+.opt.x{background:var(--badbg)!important;border-color:var(--brick)}
+.exp{font-size:15px;margin-top:10px;padding:10px 12px;background:var(--panel);border-left:3px solid var(--ink)}
 .exp b{display:block}
 .hide{display:none!important}
 footer{color:var(--mute);font-size:13px;padding:30px 0 50px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.bar{top:62px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+@media(max-width:600px){body{font-size:15.5px}.wrap{padding:0 10px}section.lec,.ex{padding:14px 10px;margin:10px 0}.lec h2{font-size:23px}.lec p.lead{font-size:15px}details.h>summary{font-size:18px;padding:10px 0}details.g>summary{font-size:16px;padding:9px 10px}.gb{padding:0 8px 8px}details.s>summary{font-size:15.5px;padding:8px 10px}.sb{padding:0 10px 8px}details.d,details.x{padding-left:9px}.gb>details.d,.gb>details.x{padding:2px 9px 6px}details.d>div,details.x>ul{font-size:15.5px}details.x>ul{padding-left:16px}summary .cnt{display:none}.q{padding:12px 10px}.qt{font-size:16px}.tools .btn{flex:1 1 30%;padding:8px 6px}.jump a{flex:1;text-align:center}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+@media(min-width:900px){.tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));overflow:visible}.tab{font-size:13px;padding:6px 8px}.tab small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -82,380 +117,13 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 50px}
 <div class="wrap">
 <header>
 <h1>Global Marketing Reviewer, Lectures 8 to 15</h1>
-<p class="sub">One tab per lecture. Each tab has detailed notes first, then that lecture's exam below: 20 True or False items and 20 multiple-choice items with closely related choices. Acronyms are written out in full; all amounts are in United States dollars (US$).</p>
+<p class="sub">One tab per lecture. Each tab has collapsible notes first (heading, subcategory, sub-subcategory, definition, examples), then that lecture's exam below: 20 True or False items and 20 multiple-choice items with closely related choices. Acronyms are written out in full; all amounts are in United States dollars (US$).</p>
 </header>
 </div>
 <div class="tabbar"><div class="wrap"><div class="tabs" role="tablist" id="tabs"></div></div></div>
 
 <div class="wrap">
-<div id="panels">
-
-<!-- ========== LECTURE 8 ========== -->
-<div class="panel" data-l="8">
-<div class="jump"><a href="#notes-8">Notes</a><a href="#exam-8">Go to Lecture 8 exam</a></div>
-<section class="lec" id="notes-8">
-<h2><span>8</span> Global market entry strategies</h2>
-<p class="lead">Opening trivia: bat soup in Palau, a whole fruit bat simmered in coconut milk, ginger, garlic, onions and spices, once a subsistence food and now mostly served at cultural events or to tourists.</p>
-<p class="lead">Bottom line: entry modes trade off control against resource commitment. More resources committed means more control and less flexibility. Use low-commitment modes when perceived uncertainty is high.</p>
-<div class="scroll"><table>
-<thead><tr><th>Export-based</th><th>Manufacturing-based (foreign direct investment)</th><th>Relationship-based</th></tr></thead>
-<tbody><tr><td>Indirect exporting, direct exporting, sales office abroad, licensing, franchising</td><td>Joint venture, acquisition, greenfield operation</td><td>Contract manufacturing, strategic alliances, countertrade</td></tr></tbody>
-</table></div>
-<div class="trap"><strong>Trap:</strong> licensing and franchising are filed under <b>export-based</b> entry in this lecture, and contract manufacturing is <b>relationship-based</b>, not manufacturing-based.</div>
-<h3>Export-based entry</h3>
-<ul>
-<li>Product is made at home or in a third country, then moved directly or indirectly to the host market. <b class="k">Most common mode of initial entry</b>; driven by a wish to sell abroad with the <b class="k">minimum commitment of resources</b>.</li>
-<li>Often triggered by (1) an <b class="k">unsolicited order</b> from a foreign buyer (Ben &amp; Jerry's early inquiries from Canada and Europe) or (2) a <b class="k">domestic customer expanding abroad</b> and ordering for its international operations (a parts supplier following Ford or General Electric overseas, the "domestic client pull").</li>
-<li><b class="k">Indirect exporting</b>: simplest, lowest-cost method; the firm is not really engaged in global marketing because the sale is like a domestic sale. Four methods:
-<ul>
-<li><b class="k">Domestic purchasing</b>: a foreign buyer approaches the firm, buys, then exports, markets and distributes the product. Some firms do not realize their products have export value until a foreign buyer approaches them. Example: The Body Shop sourcing natural ingredients from deprived regions of the world.</li>
-<li><b class="k">Export management company (EMC) or export house (EH)</b>: a specialist acting as the export department for a range of firms; takes orders from foreign buyers and gives indirect access to international market information and contacts. Paid by commission, so it may favour products with <b class="k">immediate sales potential</b>.</li>
-<li><b class="k">Piggybacking</b>: one maker's established network (the carrier) carries a second maker's products (the rider), who "rides on the back" of the carrier's reputation, contacts and administration. The carrier is paid by commission (acts as an <b class="k">agent</b>) or buys outright (acts as an <b class="k">independent distributor</b>). Example: DuPont agrochemicals riding on Shell and Union Carbide channels in Thailand.</li>
-<li><b class="k">Consortia</b>: smaller exporters (micro, small and medium enterprises, MSMEs) band together to sell related or unrelated products. Example: Phyto Uruguay, nine family herb firms meeting volumes none could meet alone.</li>
-</ul></li>
-<li><b class="k">Direct exporting</b>: the firm itself contacts buyers abroad (agents, distributors or its own subsidiaries) and sets up its own export sales organization. More commitment, more control. <b class="k">Dominant form for small- and medium-sized firms</b>. Examples: Profood dried mango to Japan; Lucky Innovative Manufacturing leather gloves to the United Kingdom. <b class="k">Direct marketing</b> (mail order, telemarketing) is a variant.</li>
-<li><b class="k">Sales office abroad</b>: controls selling, the promotional program and its own distribution channels. Example: Apple Sales International in Ireland.</li>
-<li><b class="k">Licensing</b>: the licensor makes an asset (trade secret, brand name and product formulation, company name) available to a licensee for royalties or fees; adds profit with little initial investment. Examples: Disney, the Olympic Games Committee, Manchester United; The Simpsons (most successful licensed television show, over US$8 billion); Prada, Prada Linea Rossa and Miu Miu eyewear by EssilorLuxottica. Licensed merchandise market in 2023: US$269.93 billion. Hollywood's international box office is 70% to 80% of a major studio's theatrical revenue. Fashion designers license to enter categories outside their main skills (perfume, cosmetics, eyewear, shoes) without paying for factories, earning royalties on sales.</li>
-<li><b class="k">Franchising</b>: favoured by specialty retailing and fast food. The Body Shop (2,500 stores, 80+ countries, 30+ head franchise partners); McDonald's (45,000 restaurants in 120+ countries, 13,706 in the United States). Popular because it allows quick expansion with less financial risk, and local partners understand local laws, habits and cultural preferences. Most of the top global franchises in the 2026 ranking are in the food industry.
-<ul><li><b class="k">Product and trade name franchising</b>: gas stations (Shell, Exxon), soft drink bottlers (Coca-Cola, Pepsi).</li>
-<li><b class="k">Business format "package" franchising</b>: fast food (McDonald's, Subway), coffee shops (Starbucks).</li>
-<li>China's <b class="k">"2+1" legal rule</b>: a foreign franchisor must directly own 2 or more stores for at least 1 year before franchisees take over. Intellectual property protection is also a concern (in July 2011 an American blogger exposed fake Apple Stores in Kunming so convincing that even employees believed they worked for Apple; the sign read "Apple Store," whereas real stores show only the fruit logo).</li></ul></li>
-<li>Questions before expanding overseas: will locals buy; how tough is local competition; does the government respect trademark and franchisor rights; can profits be repatriated; can supplies be bought locally; is commercial space available and affordable; are partners financially sound and do they understand franchising.</li>
-</ul>
-<h3>Manufacturing-based entry (foreign direct investment, FDI)</h3>
-<ul>
-<li>FDI is a lasting ownership stake and controlling interest by a company, individual or government in a business in another country; investors typically own <b class="k">at least 10%</b> of voting stock, giving them a voice in management. Unlike passive stock trades, it builds a direct, ongoing economic link, and investors contribute capital plus technology, management skills and operational expertise. Ranges from limited equity to total ownership. Examples: IKEA's (Ingvar Kamprad Elmtaryd Agunnaryd) nearly US$2 billion in Russia; LG (Lucky-Goldstar) Electronics' 58% stake in Zenith.</li>
-<li><b class="k">Joint venture</b>: partners share ownership of a <b class="k">newly created entity</b> for a single target country. Advantages: shared risk, complementary technology or management skills, faster entry, <b class="k">circumvents foreign ownership restrictions</b>. Disadvantages: partner conflict; culture-based communication and management problems. Examples: BMW (Bayerische Motoren Werke) Brilliance, making cars tailored to China; Tata Starbucks in India. Failure case: Danone (French food multinational) and Wahaha (China's largest bottled-water marketer) formed a successful joint venture in 1996; by 2005 Danone found Wahaha's founder had set up parallel "mirror companies" making identical products through the joint venture's channels and brand, bypassing profit sharing; over a dozen lawsuits and arbitrations followed, and Danone exited in 2009 by selling its 51% stake back to Wahaha.</li>
-<li><b class="k">Acquisition</b>: buy an existing company. Used by <b class="k">cash-rich multinationals</b>; beyond the resources of small- and medium-sized firms. Gives rapid entry with established channels and customers. Best where the industry is highly competitive or entry barriers are substantial. Needs research: outdated equipment, overvalued assets, restrictive labour laws, unprotectable intellectual assets. Examples: Tata Motors bought Jaguar and Land Rover from Ford (2008) to enter the global luxury car market; Geely bought Volvo Cars from Ford (2010) to gain safety technology and a foothold in Western markets.</li>
-<li><b class="k">Greenfield operation</b>: build your own plant with your own funds. Uses the <b class="k">latest production technology</b> and the best location (labour cost, taxes, land, transport). Examples: Tesla's wholly owned Shanghai Gigafactory; Dyson in Singapore.</li>
-</ul>
-<h3>Relationship-based entry</h3>
-<ul>
-<li>Relationship-based modes rely more on creating relationships, and a considerable degree of cooperation is needed for success.</li>
-<li><b class="k">Contract manufacturing</b>: production contracted to a local maker; the firm <b class="k">retains control over marketing</b>. Nike designs and handles global marketing and endorsements while independent Asian factories make the products; IKEA designs flat-pack furniture and runs the stores while third-party suppliers produce. Suits markets that don't justify a plant and have high import barriers; requires quality control because brand reputation is at stake. It also includes <b class="k">cooperative manufacture</b>: different parts made in different countries (Airbus) or different functions in different countries (Fujitsu and NEC, Nippon Electric Company: research and development, components, assembly and servicing in four countries).</li>
-<li><b class="k">Strategic alliances</b>: firms in various countries exchange or share value-creating activities (joint research and development, shared manufacturing, common distribution). Partners may be local competitors or complementary firms. <b class="k">Distribution alliance</b> example: Star Alliance (United Airlines, SAS or Scandinavian Airlines, Air Canada, Lufthansa, Varig, Thai International, Air New Zealand and Ansett Australia) pooling route information, common access to frequent-flyer programs and code-share flights.</li>
-<li><b class="k">Countertrade</b>: links an import and an export in reciprocal exchange with little or no transfer of funds; you cannot have the import without the export.</li>
-</ul>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Countertrade form</th><th>How it works</th><th>Lecture example</th></tr></thead>
-<tbody>
-<tr><td>Barter</td><td>Direct non-cash exchange of goods or services of equal value</td><td>Pepsi syrup for Stolichnaya vodka (ruble not freely convertible)</td></tr>
-<tr><td>Counterpurchase</td><td>Exporter sells, and in a <b>separate contract</b> buys <b>unrelated</b> goods from that nation</td><td>PepsiCo India buying local tomatoes for Pizza Hut abroad</td></tr>
-<tr><td>Buy-back</td><td>Firm builds a plant or supplies equipment or technology and is paid with part of the <b>plant's output</b></td><td>Chemical or salt plant paid in processed commodities</td></tr>
-<tr><td>Offset</td><td>Exporter agrees to source local components, invest locally or allow partial assembly in the buying country</td><td>Brazil's Swedish fighter jets with local assembly</td></tr>
-</tbody></table></div>
-<h3>Control vs commitment spectrum (low to high)</h3>
-<p>Indirect export → direct export → licensing/franchising → contractual arrangements → joint ventures → wholly owned production subsidiary. Equity participation, control and resource commitment rise left to right; flexibility falls. The methods differ in their combinations of capital investment (resource commitment), perceived uncertainty and desired managerial role (control).</p>
-</section>
-</div>
-
-<!-- ========== LECTURE 9 ========== -->
-<div class="panel" data-l="9">
-<div class="jump"><a href="#notes-9">Notes</a><a href="#exam-9">Go to Lecture 9 exam</a></div>
-<section class="lec" id="notes-9">
-<h2><span>9</span> Strategic elements and national competitive advantage</h2>
-<p class="lead">Bottom line: Porter's theory analyses the national environment; its four sets of variables (the national diamond) shape firms' ability to create and sustain advantage in international markets, plus two external variables (chance and government). Domestic rivalry is the most powerful influence; government can improve or lessen advantage but cannot create it.</p>
-<h3>Porter's national diamond</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Determinant</th><th>Key ideas</th><th>Examples</th></tr></thead>
-<tbody>
-<tr><td>Factor conditions</td><td>Endowment of resources, created or inherited. Five categories: human, physical, knowledge, capital, infrastructure. The most enduring advantage comes from the <b>least mobile</b> factors.</td><td>Germany in chemicals (knowledge); Finland will never grow citrus (climate)</td></tr>
-<tr><td>Demand conditions</td><td>Home demand trains firms for world-class competition: composition, size and growth pattern, rapid growth, push or pull abroad.</td><td>United States auto makers abroad pulling parts makers; United States engineering firms pulling Caterpillar</td></tr>
-<tr><td>Related and supporting industries</td><td>Advantage from contact and coordination with nearby competitive suppliers, not the inputs themselves. Access depends on physical distance and cultural similarity.</td><td>Italian jewellery-making machinery; Japanese electronics and semiconductors; Swiss dyes leading to pharmaceuticals</td></tr>
-<tr><td>Firm strategy, structure and rivalry</td><td>Domestic rivalry is the most powerful influence; it weeds out inferior firms. Management styles differ by country.</td><td>BASF (Badische Anilin- und Sodafabrik), Hoechst, Bayer; German hierarchy vs Italian family firms</td></tr>
-</tbody></table></div>
-<ul>
-<li><b class="k">Human resources</b>: quantity, skills, wages, work ethic. Low-wage countries win on labour-intensive goods but may lose on sophisticated products needing skilled workers who work without close supervision.</li>
-<li><b class="k">Physical resources</b>: land, water, minerals; country size and location (proximity to markets and supply, transport costs).</li>
-<li><b class="k">Knowledge resources</b>: scientific, technical and market knowledge; a function of the number of research facilities and universities.</li>
-<li><b class="k">Capital resources</b>: availability, amount, cost and types; affected by savings rate, interest rates, tax laws and government deficit.</li>
-<li><b class="k">Infrastructure resources</b>: banking, health care, transport and communications systems and their cost. Sophisticated industries depend more on advanced infrastructure. Advantage accrues if the factor mix supports a generic strategy (low cost or differentiation). <b class="k">Selective factor disadvantages</b> can create advantage indirectly (lack of labour forces mechanization).</li>
-<li><b class="k">Mobility ranking (low to high)</b>: climate, physical infrastructure, natural resources, educational system, human resources, technological infrastructure, capital. Capital is now the least stable source of advantage because technology and loosened currency restrictions let it flow across nations.</li>
-</ul>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Demand characteristic</th><th>What it means</th></tr></thead>
-<tbody>
-<tr><td>Composition</td><td>Home buyers set the quality standard and give local firms an earlier, clearer picture of needs than foreign rivals get</td></tr>
-<tr><td>Size and pattern of growth</td><td>A home market big enough to absorb output reduces fear of investing in large-scale plants and costly research and development programs</td></tr>
-<tr><td>Rapid home market growth</td><td>Incentive to adopt new technology faster and build efficient plants; <b>early home demand</b> lets firms establish sooner than foreign rivals</td></tr>
-<tr><td>Push or pull abroad</td><td>A nation's people and firms go abroad and then demand home-country products there</td></tr>
-</tbody></table></div>
-<div class="trap"><strong>Trap:</strong> "United States auto makers go abroad and the parts industry follows" is a <b>demand condition</b> (push or pull abroad), not related and supporting industries. "Swiss dye industry led to pharmaceuticals" is <b>related and supporting industries</b>.</div>
-<ul>
-<li><b class="k">Chance</b>: Canadian researchers first isolated insulin but could not commercialize it; United States firms (Eli Lilly's large-scale processing, acidified acetone purification) and Danish firms (fermentation, enzyme and veterinary expertise from brewing such as Carlsberg and dairy) did, thanks to their diamonds.</li>
-<li><b class="k">Government</b>: not a determinant but an <b class="k">influence on the determinants</b> through policy on labour, education, capital formation, natural resources and product standards. It can improve or lessen advantage but cannot create it.</li>
-<li>German firms: hierarchical, managers from technical backgrounds, excel in disciplined industries (chemicals, precision machinery). Italian firms: family-like, customized products, niches, flexibility. Strong rivalry eventually pushes firms abroad (Japan); absence of rivalry breeds complacency.</li>
-</ul>
-<h3>Generic strategies</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Strategy</th><th>Scope and basis</th><th>Examples</th></tr></thead>
-<tbody>
-<tr><td>Cost leadership</td><td>Broad market; industry's low-cost producer via most efficient facilities and largest share; experience leads to further cost cuts; lower prices late in the product life cycle</td><td>Amazon (robotic fulfilment), IKEA (flat pack, self-assembly)</td></tr>
-<tr><td>Differentiation</td><td>Broad market; actual or perceived uniqueness</td><td>Apple, Tesla</td></tr>
-<tr><td>Cost focus</td><td>Narrow target; lower prices than competitors for that segment</td><td>IKEA ("market is finite because it is so narrow")</td></tr>
-<tr><td>Focused differentiation</td><td>Narrow target; uniqueness at a premium price</td><td>Rolex Submariner (limits supply, never discounts)</td></tr>
-</tbody></table></div>
-<h3>Red and blue oceans (Kim and Mauborgne)</h3>
-<ul>
-<li>Study of <b class="k">150 strategic moves</b> spanning more than 100 years (1880–2000) and <b class="k">30 industries</b>. The correct unit for judging red versus blue is the <b class="k">strategic move</b>, not the company or the industry.</li>
-<li><b class="k">Red ocean</b>: frequently accessed market space, well-defined products, known competitors, competition on price, product quality and service; represents all industries in existence today (an old paradigm). Cut-throat competition leaves "a bloody red ocean of rivals fighting over a shrinking profit pool," with incremental yet easily comparable value propositions for the same customers.</li>
-<li><b class="k">Blue ocean</b>: uncontested space created through <b class="k">value innovation</b>, pursuing low cost and differentiation simultaneously: identify an unserved set of customers and deliver a compelling new value proposition by reconfiguring the offer to balance customer needs with the economic cost of meeting them. Products are not yet well-defined, competitors are not structured and the market is relatively unknown; blue ocean is "the unserved, unstructured demand that is all around us." Nintendo Wii (2006) cut costs (no hard disk or DVD, digital versatile disc, function; lower graphics) and differentiated (wireless motion controller), reaching non-gamers, the elderly and parents. The Body Shop created natural beauty in an industry that competed on glamour.</li>
-</ul>
-</section>
-</div>
-
-<!-- ========== LECTURE 10 ========== -->
-<div class="panel" data-l="10">
-<div class="jump"><a href="#notes-10">Notes</a><a href="#exam-10">Go to Lecture 10 exam</a></div>
-<section class="lec" id="notes-10">
-<h2><span>10</span> Global product and brand decisions</h2>
-<p class="lead">Bottom line: the international product trade cycle is a trap only if the product does not change. Innovators stay ahead through innovation, process research and development, non-price promotion, strong dealer networks and specialization.</p>
-<h3>International product trade cycle (international product life cycle, IPLC)</h3>
-<ul>
-<li>Links the product life cycle (PLC), trade and investment (textiles, consumer electronics, 1950 to mid-1970s). High-income countries innovate and export; production moves to middle-income, then low-income countries, which become exporters. The trade cycle runs across the introductory, growth and mature stages. It reflects many United States and European consumer-electronics firms that, facing high wages, abandoned world-class home production; shifting production or ceding share to low-cost producers may put the focus on the wrong dimension.</li>
-<li><b class="k">Video cassette recorder (VCR) story</b>: in the mid-1970s Sony, JVC (Victor Company of Japan) and others produced for home and export; United States consumers buying RCA (Radio Corporation of America) and Zenith brands were buying Japanese-made goods. <b class="k">Phase 2</b> begins when production starts outside Japan (South Korea's Goldstar and Samsung). <b class="k">Phase 3</b>: low-income sources displace high-income ones; US$99 Korean recorders in the early 1990s. <b class="k">1996: Japan's imports exceeded its exports</b> for the first time; the cycle was complete. Response: new products (personal stereos, camcorders, digital versatile disc players, high-definition television).</li>
-<li>The model is an empirical record and a <b class="k">potential trap</b>: executives act as if the shift is inevitable. It is inevitable <b class="k">only if the product does not change</b>. Obsessive cost cutting by moving to low-income countries can leave a firm trailing in innovation and quality. High-wage firms compete through efficient processes: process-related research and development, employee training, productivity programs.</li>
-<li><b class="k">Validity</b>: semiconductors (United States → United Kingdom, France, Germany, Japan → Hong Kong, Taiwan); United States typewriters, adding machines and cash registers now imported in simple form. Fits best for emerging-technology products with <b class="k">functional rather than aesthetic</b> value meeting universal basic needs. Washers fit better than dryers; dishwashers won't diffuse where labour is cheap.</li>
-</ul>
-<p><b>Product policy and cost advantage.</b> The IPLC stresses cost advantage, and United States firms can hardly match labour costs in low-wage nations:</p>
-<div class="scroll"><table><thead><tr><th>Location</th><th>Hourly labour cost</th></tr></thead><tbody><tr><td>California, United States</td><td>US$16.90</td></tr><tr><td>Japan</td><td>US$7.00–7.71</td></tr><tr><td>South Korea</td><td>US$7.34</td></tr><tr><td>Philippines</td><td>US$1.50–2.00</td></tr><tr><td>Nepal</td><td>US$0.63</td></tr></tbody></table></div>
-<ul><li>Automation examples: General Motors integrated artificial-intelligence-driven robotics and automated guided vehicles, cutting downtime and labour bottlenecks and saving about US$2 billion a year; Tesla (per the slide) rolled out over 750,000 mobile robotic drives (Kiva systems) and robotic arms "Sequoia" and "Sparrow," cutting warehouse costs about 20% and order-processing time from hours to minutes.</li>
-<li>Local manufacturing abroad minimizes transport costs and entry barriers and indirectly slows local competitors from starting plants; those countries can be springboards for the whole region.</li>
-<li>Outsourcing example: stereo components sold in the United States were made in Japan, Taiwan and South Korea.</li></ul>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Policy</th><th>What the innovator should do</th><th>Examples</th></tr></thead>
-<tbody>
-<tr><td>Product</td><td>Cut labour cost via automation; drop features buyers don't value; local manufacturing as entry and regional springboard; outsourcing; switch to sophisticated models at maturity; make your system the industry standard even if it helps rivals</td><td>General Motors robotics and automated guided vehicles (~US$2 billion saved a year); Chrysler Neon crank windows and reused 3-speed (over US$300 million); Ford Tracer made in Taiwan for Canada and in Mexico for the United States; Lenovo sourcing; Netflix from mail-order discs to streaming to originals; Google Android (over 70% of smartphones)</td></tr>
-<tr><td>Price</td><td>Premium price as a monopolist at first; adjust downward later to discourage newcomers; in the last stage an above-market price only with top quality</td><td>iPhone 2007 (US$499–599 on contract, nearly all global smartphone profits); Tesla Model 3 and Model Y premium (2018–2022), then 10–20% cuts from 2023 against BYD (Build Your Dreams), Geely and Xiaomi; IBM (International Business Machines) personal computer became an easily copied commodity suited to intensive distribution; Nike, Adidas, New Balance and Converse shoes frequently cloned</td></tr>
-<tr><td>Promotion</td><td>Plan a <b>non-price</b> policy at the outset; start premium, trade down later; never let it become a commodity; differentiation, not price, insulates the firm</td><td>Vitamix; Aprica strollers ("anatomically correct"); Hermès</td></tr>
-<tr><td>Distribution</td><td>Strong dealer network as defence; when it is too late to keep the enemy out, invite it in; at the final stage be a specialist, not a generalist; add features and services once the product can be made in many less developed countries</td><td>Coca-Cola and Pepsi shelf control; BYD Toyota joint venture; Samsung parts for iPhone; Apple's creative-professional niche; Nike Air, Flyknit, Run Club</td></tr>
-</tbody></table></div>
-<ul><li><b class="k">Outsourcing</b>: buying parts or whole products from other makers while keeping your own brand name. A modification: producing components or having them made under contract in different countries (Toyota–Subaru co-development; Lenovo sourcing chips from Intel, AMD or Advanced Micro Devices, NVIDIA, Realtek).</li></ul>
-<h3>Standardization vs adaptation</h3>
-<ul>
-<li><b class="k">Standardization</b>: product exported virtually unchanged except translation and cosmetic changes. Arguments: simplicity and economies of scale; consistent image (a Big Mac tastes the same in Tokyo and New York); compatibility through industry specifications (the Universal Serial Bus Implementers Forum standardizing the Universal Serial Bus Type-C connector).</li>
-<li><b class="k">Obstacles to uniformity</b> (barriers to standardized international marketing):</li></ul>
-<div class="scroll"><table class="stack"><thead><tr><th>Factor</th><th>Product</th><th>Price</th><th>Distribution</th><th>Promotion</th></tr></thead><tbody>
-<tr><td>Economic</td><td>Varied income levels</td><td>Varied income levels</td><td>Different retail structures</td><td>Media availability</td></tr>
-<tr><td>Cultural</td><td>Consumer tastes and habits</td><td>Price negotiating habits</td><td>Shopping habits</td><td>Language and attitude differences</td></tr>
-<tr><td>Competitive</td><td>Nature of existing products</td><td>Competitors' costs and prices</td><td>Competitors' monopoly of channels</td><td>Competitors' budget and appeal</td></tr>
-<tr><td>Legal</td><td>Product regulations</td><td>Price controls</td><td>Restrictions on distribution</td><td>Advertising and media restrictions</td></tr>
-</tbody></table></div>
-<ul>
-<li><b class="k">Mandatory adaptation</b>: government regulation (seat belts, airbags, backup cameras, graphic tobacco warnings; Indonesia's 40% local content rule blocking iPhone 16 until Apple pledged over US$300 million; European Union Regulation 1169/2011 requiring 14 allergens to be visually emphasized), electrical current standards (phase, frequency and voltage differences can harm products designed for the United States), measurement systems (United States imperial feet and pounds vs the metric system elsewhere; in 1989 the European Union extended the deadline for phasing out certain supplementary imperial units), operating systems (television systems listed on the slide as "American PAL, French SECAM and German PAL"; PAL is Phase Alternating Line, SECAM is Séquentiel Couleur à Mémoire).</li>
-<li><b class="k">Optional modification</b>: a more complex and difficult decision at the marketer's discretion. McDonald's McAloo Tikki (India), Teriyaki burger (Japan), McSpaghetti (Philippines); IKEA smaller furniture for China.</li>
-</ul>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Optional modification driver</th><th>Example</th></tr></thead>
-<tbody>
-<tr><td>Physical distribution (narrow roads, doorways, stairs, elevators)</td><td>Slight modification eases movement at lowest cost</td></tr>
-<tr><td>Local use conditions: climate</td><td>Drought-tolerant seeds; dust filters and cooling for Middle East cars; Prada humidity-adaptive formulas</td></tr>
-<tr><td>Local use conditions: space</td><td>Sears refrigerators smaller but same capacity for Japan</td></tr>
-<tr><td>Consumer demographics and physical appearance</td><td>Levi's inseam options from 26 to 36 inches</td></tr>
-<tr><td>User's habits</td><td>Copiers for light pencil lines in Japan; Whirlpool "Sari Cycle" in India</td></tr>
-<tr><td>Price and income</td><td>iPhone SE (Special Edition); Ford and General Motors stripped base models in India and Latin America</td></tr>
-<tr><td>Historical preference, local customs, culture (most arbitrary yet most important)</td><td>Kodak film for Japanese skin tones; smaller refrigerators for daily shoppers</td></tr>
-</tbody></table></div>
-<h3>Brand decisions</h3>
-<ul>
-<li>Branding turns a commodity into a product (Chiquita bananas, Dole pineapples, Sunkist oranges, Morton salt; Arm &amp; Hammer branded plain sodium bicarbonate and aggressively marketed its alternative uses).</li>
-<li>Branding makes premium pricing possible through better identification, awareness, promotion, differentiation, consumer confidence, brand loyalty and repeat sales. It gives some insulation from price competition, but a firm must still check whether branding is worthwhile.</li>
-<li><b class="k">Prerequisites</b>: quality and quantity <b class="k">consistency</b> (not the best or the most); possibility of differentiation; importance consumers place on the attribute. Nike's waffle sole made it the top-rated brand among serious joggers; On's CloudTec hollow-pod soles were first inspired by experiments with pieces of garden hose.</li>
-<li>Check negative connotations first: Ford Pinto (crude slang for male genitals in Brazil); IKEA's Gutvik children's bed (a vulgar phrase in German); KFC (Kentucky Fried Chicken) "finger-lickin' good" rendered as "eat your fingers off" in China; Pepsi's "come alive with Pepsi" rendered as "bring your ancestors back from the grave" in China.</li>
-<li><b class="k">Translation</b>: direct translation; works with the same script, problematic with ideographic scripts (Japanese, Mandarin). <b class="k">Transliteration</b>: testing that the brand denotes the same meaning abroad; Coca-Cola means "tasty and happy" in China. <b class="k">Transparency</b>: create an essentially meaningless name to avoid translation, transliteration and prior trademark registration problems.</li>
-</ul>
-</section>
-</div>
-
-<!-- ========== LECTURE 11 ========== -->
-<div class="panel" data-l="11">
-<div class="jump"><a href="#notes-11">Notes</a><a href="#exam-11">Go to Lecture 11 exam</a></div>
-<section class="lec" id="notes-11">
-<h2><span>11</span> Global services marketing</h2>
-<p class="lead">Bottom line: services are growing fastest through digital delivery; they face heavy non-tariff barriers, are more culturally sensitive than goods, and are harder to standardize.</p>
-<ul>
-<li>Global services trade grew 10.5% in the first half of 2026 after a total of US$9.56 trillion in 2025. Drivers: digitally deliverable services (over half of global services exports, per the World Trade Organization, WTO); digitization and artificial intelligence (AI); travel and tourism resurgence (experiential spending over goods); corporate outsourcing; the <b class="k">"servicification" of manufacturing</b> (bundling subscription maintenance, software updates, remote monitoring).</li>
-<li>The impact of services can be indirect. Richer countries become more service-oriented. <b class="k">Engel's law</b>: as incomes rise, a smaller share goes to basic goods and a larger share to services. Older populations raise demand for medical and assisted-living care. Services are about 80% of the United States economy. Poor countries' information and communication technology (ICT) services exports grow faster than their goods exports (the Philippines' business process outsourcing, BPO, sector).</li>
-</ul>
-<div class="scroll"><table>
-<thead><tr><th>Rank</th><th>Top exporters 2026</th><th>Top importers 2026</th></tr></thead>
-<tbody><tr><td>1</td><td>United States US$1.2 trillion</td><td>United States US$910 billion</td></tr><tr><td>2</td><td>United Kingdom US$718 billion</td><td>China US$624 billion</td></tr><tr><td>3</td><td>Ireland US$565 billion</td><td>Germany US$400 billion</td></tr><tr><td>4</td><td>China US$508 billion</td><td>Ireland US$380 billion</td></tr><tr><td>5</td><td>India US$328 billion</td><td>United Kingdom US$350 billion</td></tr></tbody></table></div>
-<ul>
-<li><b class="k">Economic and legal environment</b>: services exports respond to economic conditions and exchange rates (a falling Thai baht makes Thai resorts and Bumrungrad hospital cheaper; leisure travel is price-sensitive). Competition for American firms is a two-front battle: Europe and Asia-Pacific hubs (London, Zurich, Frankfurt, Hong Kong, Shanghai, Singapore, Tokyo). Non-tariff barriers: local labour and content requirements, ownership restrictions, foreign exchange controls, employment bans, quotas, local standards, discriminatory taxation. Outright bans: foreign life insurers in South Korea; China's "Negative List" for news agencies, television and book publishing.</li>
-<li><b class="k">Marketing mix</b>: define the service broadly (American Express sees itself in communications and information processing; its Phoenix centre processed US$227.2 billion in 2025). Adapt (subtitles or dubbing; Tokyo Disney's Japanese restaurant for older patrons and covered areas). Providers have <b class="k">more flexibility</b> because consumers find service quality hard to compare (personal trainer vs running shoes). Prices still must be competitive for standardized services (Japanese banks winning United States business with better prices).</li>
-<li><b class="k">Entry</b>: low capital intensity and inseparability of production and consumption mean service firms generally prefer <b class="k">full-control modes</b>; firms with <b class="k">low asset specificity</b> facing rising integration costs may give up control for shared-control ventures (e-commerce brands using third-party logistics providers such as DHL (Dalsey, Hillblom and Lynn), FedEx or Shopify Logistics). Four Seasons paid US$122 million for 25% of Regent International plus rights to manage its 43 hotels in 17 countries: <b class="k">acquisition coupled with a management contract</b>.</li>
-</ul>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Issue in services exports</th><th>Meaning and example</th></tr></thead>
-<tbody>
-<tr><td>Delivery</td><td>Exports can be <b>inbound</b>: the customer comes to the provider's country (tourism, education)</td></tr>
-<tr><td>Infrastructure requirements</td><td>Airports and resorts for tourism; telecommunications for call centres and financial services</td></tr>
-<tr><td>Greater protectionism</td><td>Service sector seen as culturally or strategically special (North Korea's tourist limits; Indonesia's telecommunications monopoly)</td></tr>
-<tr><td>Economies of location</td><td>Services are jointly demanded, supplied and consumed, so concentrate them (technology parks; finance in Singapore, Tokyo, London)</td></tr>
-<tr><td>Quantifying trade</td><td>Embedded nature, intangibility and variable location of delivery make volume hard to measure</td></tr>
-</tbody></table></div>
-<ul>
-<li><b class="k">More culturally sensitive than goods</b> because services are delivered in real time, involve interaction, are people-specific, are delivered in a cultural setting, and customers judge the process as well as the outcome.</li>
-<li>High <b class="k">uncertainty avoidance</b> → customer seeks more control over the encounter. Orientation to past, present or future matters. Context decides emphasis on process or outcome. <b class="k">High-context</b> cultures: front-line staff respond to customer wishes (polite, flexible Asian check-in staff). <b class="k">Low-context</b>: staff follow management directives regardless (American staff citing company regulations).</li>
-<li>Fewer standardization possibilities than goods, but some services standardize well: Netflix is perfectly standardized; hotel check-in scripts, cleaning protocols and bedding are highly standardized but must still adapt to requests such as complaints or late check-outs.</li>
-</ul>
-</section>
-</div>
-
-<!-- ========== LECTURE 12 ========== -->
-<div class="panel" data-l="12">
-<div class="jump"><a href="#notes-12">Notes</a><a href="#exam-12">Go to Lecture 12 exam</a></div>
-<section class="lec" id="notes-12">
-<h2><span>12</span> Global marketing communications decisions</h2>
-<p class="lead">Bottom line: six factors shape the communication situation; country of origin and standardization are the two issues unique to international promotion; direct marketing, event sponsorship and product placement are special forms.</p>
-<ul><li>The lecture opens with "most beloved brands by generation." Advertising facts: Chanel's US$33 million campaign (US$3 million to Nicole Kidman); gum sales doubled when ads showed two pieces chewed at once; watches in ads set to 10:10 to frame the brand and form a smile; "affective conditioning" places products next to things people like (detergent with babies, sunshine, flowers).</li></ul>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Factor</th><th>Lecture examples</th></tr></thead>
-<tbody>
-<tr><td>Language differences</td><td>General Motors' Vauxhall Nova ("no go" in Latin America); a Danish firm's "loose tits" translation</td></tr>
-<tr><td>Economic differences</td><td>Developing countries may have radios but not television sets; India's near-99% radio access; low literacy favours visual or oral messages</td></tr>
-<tr><td>Sociocultural differences</td><td>White is associated with grief in many Asian countries, so whiteness-focused detergent ads must change</td></tr>
-<tr><td>Media infrastructure</td><td>India's thousands of high-circulation regional papers due to linguistic diversity (more than 100,000 to 146,000 daily newspapers, per the slide) vs Japan's hyper-consolidated network of 103 daily newspaper operations; KakaoTalk and 5G (fifth-generation mobile) in South Korea; Google, YouTube, Facebook, Instagram banned in China (Baidu, WeChat, Douyin used); Philippines nearly 4 hours a day on social media vs Japan 51 minutes; Argentina caps commercials at 12 minutes an hour vs 16–18 in the United States; Meta cost per click (CPC) about US$0.97–2.69 in the United States and Canada vs US$0.15 in India and US$0.12 in Nigeria</td></tr>
-<tr><td>Legal and regulatory conditions</td><td>Tobacco and alcohol most regulated; only the United States and New Zealand allow direct-to-consumer (DTC) prescription-drug ads; United Kingdom bans high fat, salt and sugar (HFSS) food ads online and on television 5:30 AM to 9:00 PM; São Paulo's 2007 Clean City Law (Lei Cidade Limpa) near-total outdoor ad ban; Citibank painted its building blue</td></tr>
-<tr><td>Competitive differences</td><td>Uber left Southeast Asia to Grab and Gojek (super-app; local discounts, driver incentives, cash on delivery)</td></tr>
-</tbody></table></div>
-<div class="trap"><strong>Trap:</strong> India's radio reach is filed under <b>economic differences</b>; Argentina's 12-minute ad cap and China's ban on global apps are filed under <b>media infrastructure</b> in the slides, even though they sound legal.</div>
-<h3>Country of origin</h3>
-<ul>
-<li>Can add to or detract from image depending on whether the country image is positive, negative or non-existent. "Made in" is now complex: Volkswagen is German-<b class="k">engineered</b> rather than German-made; IKEA is Swedish-<b class="k">designed</b>; Yoplait ("French for yogurt") is made in Australia. Products are promoted with the country whose image is strongest.</li>
-<li>Conveyed through: brand name (Alitalia Airlines); a name that sounds like a language (Lamborghini, Toyota); the manufacturer's name (Nippon Steel); logo or package (the Qantas kangaroo); images (beret and baguette for French bakeries); personalities (BTS' Jin, of Bangtan Sonyeondan, for Laneige); geographic association (Fiji Water).</li>
-<li><b class="k">Halo construct</b>: country image comes first, then beliefs, then attitudes; operates where consumers are <b class="k">unfamiliar</b> with the product. <b class="k">Summary construct</b>: beliefs and attitudes formed from <b class="k">experience</b> with products come first and lead to conclusions about the country.</li>
-</ul>
-<h3>Standardization vs differentiation</h3>
-<ul><li>First establish how far the offer appeals to global customers (those who use global media, travel widely, have homogeneous tastes and universal needs). Standardization cuts communication costs (a costly global ad is amortized over many markets), gives control over subsidiaries' promotion and a consistent brand image. Most likely to succeed for <b class="k">luxury goods</b> (nature of customers, affordability) and the <b class="k">youth market</b> (a global youth culture; youth have not yet internalized cultural values like their parents).</li></ul>
-<h3>Special forms of marketing communications</h3>
-<ul>
-<li><b class="k">Direct marketing</b> is popular because of credit cards (Visa, American Express, Mastercard), dual-income families with less time to shop, technology (cable and satellite targeting: Nike and Adidas on ESPN, the Entertainment and Sports Programming Network; business people via CNN, Cable News Network, Fox News or CNBC, Consumer News and Business Channel), and the internet (business-to-consumer e-commerce about US$6.88 trillion in 2026, roughly 21.1% to 21.8% of retail). Obstacles: data protection and privacy, high postal rates, limited mailing-list industry.</li>
-<li><b class="k">Event sponsorship</b>: a fee to associate a name with an event, team, association or facility (International Olympic Committee and Fédération Internationale de Football Association deals from US$100 million; Qualcomm Snapdragon on Manchester United shirts £60 million a season; JP Morgan Chase's US Open about US$20 million). Useful where advertising is restricted: British American Tobacco and Philip Morris sponsoring the Hong Kong–Beijing car rally in China; Benson &amp; Hedges paid £4 million for 5 years of United Kingdom cricket until Labour's 1997 plan to ban tobacco sports sponsorship.</li>
-<li>Highest Instagram earners in 2026 (cost per sponsored post; followers): Cristiano Ronaldo US$3.2–3.4 million, 679.7 million; Lionel Messi US$2.6–2.7 million, 515.7 million; Selena Gomez US$2.5–2.6 million, 403.9 million; Kylie Jenner US$2.3–2.4 million, 381.3 million; Dwayne Johnson US$2.2–2.3 million, 381.4 million; Ariana Grande US$2.0–2.2 million, 363.1 million; Kim Kardashian US$2.0–2.1 million, 344.1 million.</li>
-<li><b class="k">Product placement</b>: Heineken US$45 million (one-third of <i>Skyfall</i>'s budget); Coca-Cola on American Idol rose from US$10 million to US$60 million.</li>
-<li><b class="k">New media</b>: promotion sites (promote goods and services), content sites (news and entertainment), transaction sites (cyber retail). A professional, high-performing web presence is a major investment needing continuous capital, technical talent and upkeep. Target launched its own platform in 2011: millions spent on custom infrastructure, servers, supply-chain integration and cloud hosting (monetary resources), and hundreds of software engineers, user experience and user interface designers, cybersecurity experts and product managers hired, with dedicated digital teams to handle peaks like Black Friday (human resources).</li>
-</ul>
-</section>
-</div>
-
-<!-- ========== LECTURE 13 ========== -->
-<div class="panel" data-l="13">
-<div class="jump"><a href="#notes-13">Notes</a><a href="#exam-13">Go to Lecture 13 exam</a></div>
-<section class="lec" id="notes-13">
-<h2><span>13</span> Global marketing channels and distribution</h2>
-<p class="lead">Bottom line: build a vertically integrated supply chain serving both manufacturer and distributor; channel design depends on customer, product, environmental and middleman characteristics; manage distributors as long-term partners and fight gray markets deliberately.</p>
-<ul>
-<li>Physical distribution may combine road to a port or airport, boat or plane to the destination, and road to the customer. Product and communication decisions depend on the chosen channel. Goal: a <b class="k">planned, professionally managed, vertically integrated marketing system</b> meeting manufacturer and distributor needs. Procter &amp; Gamble and Walmart co-manage inventory with real-time point-of-sale data; Zara owns dyeing, design and logistics, sells only through its own stores, and restocks twice a week.</li>
-<li>Major areas: selecting intermediaries (direct or indirect, which type); building relationships; varying retail infrastructure; new forms such as the internet; logistics.</li>
-<li>Considerable country differences in distribution systems and expected sales explain the many types of organizations in international distribution. Zara's ownership removes the usual friction between manufacturers (who want long, stable runs) and distributors (who want fast, trendy updates).</li>
-<li>The lecture also shows the world's largest shopping malls (2025) and opens with an image of New York City's open streets.</li>
-<li>Top 50 global retailers (National Retail Federation list compiled by Kantar) must operate directly in at least three countries; points favour international direct selling.</li>
-</ul>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Determinant</th><th>Key points</th></tr></thead>
-<tbody>
-<tr><td>Customer characteristics</td><td>Number, location, income, habits. More customers → more intermediaries. Japan: over 374,000 wholesalers and 855,000 retailers; high land prices mean daily orders and many layers. Belgian hypermarket shopper vs Japanese daily shopper on foot (narrow roads, little parking).</td></tr>
-<tr><td>Product characteristics</td><td>Perishables need form utility (public markets in less developed countries; controlled sales forces in developed ones). High unit price → company sales force (selling cost is a small share; complex features). Bulky goods (soft drinks, beer) → minimize distance and handling. Basic industrial → transport and warehousing; sophisticated industrial → direct selling and servicing; consumer durables → durability and servicing.</td></tr>
-<tr><td>Environmental characteristics</td><td>Geography (China's narrow, winding mountain "sky roads," where large trucks and farm vehicles in Yunnan, Sichuan and Hunan face sheer drops and hairpin turns to link isolated villages to cities); lifestyle (United States supermarket: high income, big refrigerator-freezers, cars, frozen food; 30,000 to 40,000 stock-keeping units; efficient supermarkets offer lower prices and more variety than butchers and traditional full-service stores, which appeals to affluent consumers); law and local practice (Australian alcohol outlets; door-to-door bans; European Union scrutiny of exclusive deals; Japan's layers seen as the most effective non-tariff barrier).</td></tr>
-<tr><td>Middleman characteristics</td><td><b>Cherry picking</b>: taking only established brands or a few choice items. Firms bypass with costly direct systems (Apple Retail Stores, 2001), then may return to intermediaries once share is won (Nike back to Macy's and Foot Locker).</td></tr>
-</tbody></table></div>
-<h3>Transportation</h3>
-<ul><li>Choice depends on proximity, cost, time and security (ocean, air, rail, truck, inland water, pipeline). Rail and truck matter little for United States exports except to Canada, but heavily in Europe (plus the Rhine and Danube). Air is no longer only for emergencies, high-value or perishable goods; it involves less handling and simpler packing. <b class="k">Time in transit is a hidden cost</b>: a West German firm paid US$224 per unit by air vs US$37.80 by ocean for 230 knitting machines, gaining 10 days and 207,000 pairs of hosiery. Small shipments go by parcel post or courier; very small ones pay a flat fee; larger ones are charged by weight or measurement.</li></ul>
-<h3>Guidelines for managing overseas distribution</h3>
-<ul>
-<li>Select distributors; don't let them select you (eager ones may already serve competitors). Get lists from the chamber of commerce or trade association.</li>
-<li>Choose distributors able to <b class="k">develop markets</b>, not those with only a few good contacts.</li>
-<li>Treat them as long-term partners (financial incentives for customer acquisition and new product sales).</li>
-<li>Commit money, managers and proven ideas; a <b class="k">minority equity stake</b> made early signals commitment.</li>
-<li>Keep control of marketing strategy from the start; have employees on site.</li>
-<li>Require detailed market and financial data; willingness to share is a good sign. Distributors are often the best or only source of market information.</li>
-<li>Build links among national distributors early to share ideas.</li>
-<li><b class="k">Terminating middlemen</b>: because a sales subsidiary has been set up, or because of poor performance. Colombia: 1/12 of the average annual commission over the last 3 years × total years of the contract. European Union (without cause): goodwill indemnity typically capped at one year's commission, based on the average of the previous 5 years.</li>
-</ul>
-<h3>Global distribution issues</h3>
-<ul>
-<li><b class="k">Standardization</b>: the <b class="k">process</b> (types and number of intermediaries) may be standardized; the <b class="k">program</b> is harder because of culture and tradition (Japan's Tonya wholesaler system and keiretsu ties forced firms to add wholesaler tiers).</li>
-<li><b class="k">Gray market</b>: unauthorized distributors buy genuine goods in low-price countries and sell in high-price countries below authorized prices. Not counterfeit; it reduces legitimate distributors' sales and disrupts pricing and distribution.</li>
-</ul>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Reaction</th><th>Example and note</th></tr></thead>
-<tbody>
-<tr><td>Do nothing</td><td>Customers may switch brands; lawsuits are costly; hope it passes if caused by exchange rates</td></tr>
-<tr><td>Seek legal redress</td><td>Seiko injunction against Alexander's; Duracell won at the United States International Trade Commission, but President Reagan overturned it citing free trade</td></tr>
-<tr><td>Change marketing mix: product</td><td>Olympus camera made only for the United States (market must be large enough)</td></tr>
-<tr><td>Change marketing mix: price</td><td>Canon A-1 cut from US$396 to US$362 vs a US$370 gray price; quantity discounts to reduce overstocking</td></tr>
-<tr><td>Cut costs (reactive)</td><td>Hasselblad cut United States advertising by US$100,000; dangerous</td></tr>
-<tr><td>Modify channel relations</td><td>Coercion: Vivitar threatened to cancel contracts. Incentive: Seiko dealt only with retailers refusing gray watches</td></tr>
-</tbody></table></div>
-</section>
-</div>
-
-<!-- ========== LECTURE 14 ========== -->
-<div class="panel" data-l="14">
-<div class="jump"><a href="#notes-14">Notes</a><a href="#exam-14">Go to Lecture 14 exam</a></div>
-<section class="lec" id="notes-14">
-<h2><span>14</span> Global pricing decisions</h2>
-<p class="lead">Bottom line: exchange rates, tariffs and culture are the pricing factors specific to international marketing. Know the three dumping types, the delivery terms from Ex Works to Ex dock, and the payment-risk ladder.</p>
-<ul>
-<li><b class="k">Supply and demand</b>: heavy differentiation can make supply irrelevant; a prestigious image makes price secondary (Hermès Birkin and Kelly bags: hand-crafted, rationed, tied to spending history; scarcity principle; resale above retail).</li>
-<li><b class="k">Cost</b>: the question is what kind of cost. International costs: market research, credit checks, travel, postage, cable and telephone, translation, commissions, training, foreign representatives, consultants, freight forwarders, product modifications, special packaging. School 1: export price lower than home price (overhead spread over more volume). School 2: <b class="k">cost-plus</b>, simple but may price too high (Mercedes-Benz 30% above Lexus, now prices to competition). <b class="k">Floor price</b> = actual production cost + foreign marketing costs. Japanese firms use cost-plus to penetrate and hold share; full cost may not be covered.</li>
-<li><b class="k">Elasticity and cross-elasticity</b>: a firm can't change or hold price independently of competitors (McDonald's US$5 meal in mid-2024 → Burger King, Wendy's, Taco Bell within days). Competitive doesn't mean at or below market: unique products (United States grain-fed beef in Japan) or images (Sony avoids price wars, cuts only when the gap gets too wide) command more.</li>
-<li><b class="k">Exchange rate</b>: no impact domestically, critical internationally. The seller bills in a <b class="k">strong</b> currency; the buyer pays in a <b class="k">weak</b> one.</li>
-<li><b class="k">Market share</b>: especially critical for late entrants as an entry barrier (Windows Phone, 2010).</li>
-<li><b class="k">Tariffs and distribution</b>: absent dumping and subsidies, a product should cost more abroad. Long channels cause price escalation without added efficiency (Japanese tertiary wholesalers: the consumer pays double the factory price).</li>
-<li><b class="k">Culture</b>: one-price policy in the United States; flexible or negotiated prices elsewhere.</li>
-<li><b class="k">Inflation</b>: Argentina 1985 (prices changed twice a day, menus in pencil); government price controls; catalogue dilemma; installment plans; inefficient banks delay payment 2 to 3 months.</li>
-</ul>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Dumping type</th><th>Nature</th><th>Example</th></tr></thead>
-<tbody>
-<tr><td>Sporadic</td><td>Get rid of distressed excess inventory abroad, in a market where it is not normally sold, without a price war at home. Options: destroy supplies, or cut losses by selling for any price that can be realized</td><td>Asian farmers dumping small chickens</td></tr>
-<tr><td>Predatory</td><td>More permanent; sell at a loss to gain access and drive out competitors, then raise prices</td><td>Steel producers; Uber and Lyft (domestic "predatory pricing" cousin)</td></tr>
-<tr><td>Persistent</td><td>Most permanent; consistently lower price in one market than others; helps foreign consumers, hurts local ones</td><td>Japanese electronics cheaper in the United States than in Japan</td></tr>
-</tbody></table></div>
-<ul><li>Dumping is price discrimination: different prices for the same product in similar markets, harming local producers (Chinese solar panels in the United States, late 2010s).</li>
-<li><b class="k">Skimming</b> (profit-based; Apple iPhone, older model drops about US$100). Problems: small share invites local competition; costly to maintain quality, promotion, after-sales service and visible presence; gray marketing (parallel importing) if cheaper elsewhere. <b class="k">Penetration</b> (sales-based; often by cost leaders): needs a mass market, price-sensitive buyers, and falling unit costs through economies of scale or experience-curve effects (Xiaomi offered high-spec phones at hardware-cost margins to budget buyers in India and globally; huge early volume cut component costs and built an ecosystem for software and ads). Other motives for low foreign prices: intense local competition, lower incomes, exporting treated as a marginal activity.</li></ul>
-<h3>Delivery terms (seller's responsibility grows down the table)</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Term</th><th>Seller's responsibility ends</th><th>Who pays what</th></tr></thead>
-<tbody>
-<tr><td>EXW, Ex Works</td><td>At origin: factory, warehouse, plantation</td><td>Buyer pays all charges from that point</td></tr>
-<tr><td>FAS, Free Alongside Ship</td><td>Goods alongside, not on board, the vessel</td><td>Buyer pays for loading onto the ship</td></tr>
-<tr><td>FOB, Free On Board</td><td>Goods actually placed aboard the ship</td><td>Buyer pays freight</td></tr>
-<tr><td>C&amp;F, Cost and Freight</td><td>Liability ends when loaded or in the carrier's custody at the export dock</td><td>Seller pays transport to the named destination; <b>insurance is the buyer's</b></td></tr>
-<tr><td>CIF, Cost, Insurance and Freight</td><td>Risk passes once goods pass the ship's rail</td><td>Seller pays transport <b>and insurance</b> to the destination port</td></tr>
-<tr><td>Ex dock (from the import dock)</td><td>Goods on the dock at the overseas destination</td><td>Seller pays all costs <b>including import duty</b></td></tr>
-</tbody></table></div>
-<h3>Payment terms</h3>
-<p>Seller's view, least to most risky: <b>cash in advance → confirmed letter of credit → letter of credit → documents against payment → documents against acceptance → open account → consignment</b>. The buyer's ranking is the reverse: consignment and open account are most advantageous to the buyer (high risk, high trust for the seller); cash in advance and confirmed letters of credit are least advantageous to the buyer (low risk, low trust). Cash in advance: no collection risk, no interest cost on receivables. Letter of credit: a bank pays on presentation of the stipulated documents. Consignment: exporter keeps title until the importer sells; greatest burden and risk for the exporter; used mainly with own subsidiaries.</p>
-<ul><li><b class="k">Price standardization</b>: fixed world price set at headquarters, adjusted only for exchange rates and regulation; low risk, no effort to maximize profits. <b class="k">Price differentiation</b>: each subsidiary or partner sets local prices with no coordination; adjacent-market gaps hurt image and invite parallel importing (BMW, Bayerische Motoren Werke, and Mercedes-Benz cars into Japan and North America). Price differences across countries are visible in Spotify's individual plan:</li></ul>
-<div class="scroll"><table><thead><tr><th>Rank</th><th>Country</th><th>Monthly cost</th></tr></thead><tbody><tr><td>1</td><td>Nigeria</td><td>US$1.04</td></tr><tr><td>2</td><td>Egypt</td><td>US$1.44</td></tr><tr><td>3</td><td>Turkey</td><td>US$1.46</td></tr><tr><td>4</td><td>India</td><td>US$1.59</td></tr><tr><td>5</td><td>Bangladesh</td><td>US$1.79</td></tr><tr><td>6</td><td>Ghana</td><td>US$1.99</td></tr><tr><td>7</td><td>Vietnam, Sri Lanka</td><td>US$2.47</td></tr><tr><td>8</td><td>Argentina</td><td>US$2.51</td></tr><tr><td>9</td><td>Kenya</td><td>US$2.62</td></tr><tr><td>10</td><td>Philippines</td><td>US$2.96</td></tr></tbody></table></div>
-</section>
-</div>
-
-<!-- ========== LECTURE 15 ========== -->
-<div class="panel" data-l="15">
-<div class="jump"><a href="#notes-15">Notes</a><a href="#exam-15">Go to Lecture 15 exam</a></div>
-<section class="lec" id="notes-15">
-<h2><span>15</span> Leading, organizing and controlling the global marketing effort</h2>
-<p class="lead">Bottom line: no traditional structure fits today's global firm; the shared trend is greater decentralization. Leaders must codify the vision and secure commitment; corporate social responsibility asks "which society?"</p>
-<ul>
-<li>The rules of global business are changing, and companies reorganize or reconfigure to meet new levels of competitiveness. Reorganization examples: AirAsia with Google Cloud putting machine learning and artificial intelligence into every part of the business (airasia.com one-stop travel platform; BigLife lifestyle site like Kayak, Tripadvisor, Groupon and eBay combined); Novartis split Pharmaceuticals into Oncology and Pharmaceuticals in 2016 (four global businesses into five); Bausch &amp; Lomb sought better central coordination "in a way that maintains the integrity of the foreign subsidiaries."</li>
-<li><b class="k">Procter &amp; Gamble</b>: <b class="k">Global Business Units (GBUs)</b> when worldwide customers react the same way; <b class="k">Market Development Organizations (MDOs)</b> when preferences differ or competition is heavy, organized by product line within each country; <b class="k">Global Business Services (GBS)</b> provide business technology services; <b class="k">Corporate Functions (CFs)</b> maintain quality. "Think globally" (Global Business Units), "act locally" (Market Development Organizations): the Fabric &amp; Home Care unit owns formulation and enzyme innovation; regional organizations adapt (powders for cold hand-washing in Asia and Latin America; pods for high-efficiency machines in North America and Europe).</li>
-<li><b class="k">Three factors sought</b> regardless of structure: a single locus for direction and control; greater emphasis on functional strategies instead of business-by-business ones; a simple line organization based on a decentralized network of local companies.</li>
-<li><b class="k">Locus of decision</b>: policy must state which decisions are made at corporate headquarters, international headquarters, regional, national or local level. A tactical decision affecting several countries → <b class="k">regional</b>; one country → <b class="k">national</b>.</li>
-<li>Three patterns: centralized, regionalized, decentralized. Advantages of centralization: experts in one location; high control over planning and implementation; centralized records. Disadvantage of decentralization: partial loss of control; capable local managers get full responsibility but lack a broad company view. No traditional plan is adequate; <b class="k">greater decentralization</b> is common to all experiments.</li>
-<li><b class="k">Leadership</b>: Percy Barnevik of ABB (Asea Brown Boveri) wrote a 55-page "bible" manual, an edge "very, very difficult to copy." Levi Strauss posts chief executive Robert Haas's aspirations statement in every facility; Vice President David Schmidt: "ethics as the trump card." Levi's resumed manufacturing in China in 1998 once suppliers could meet its fair-treatment criteria; it enforces International Labour Organization (ILO) standards against child labour (under 14); in Bangladesh it paid children's wages while they returned to school, intending to rehire them at 14. A vision must be codified and clarified, and then commitment secured.</li>
-<li>Today's executive must be a proactive steward of the company's reputation, understanding and responding to the concerns of many stakeholders.</li>
-<li><b class="k">Resistance to globalization</b>: cultural imperialism (French backlash against McDonald's); job loss from offshoring and outsourcing (United States furniture industry); distrust of global institutions (anti–World Trade Organization protests in Hong Kong). Accusations in developing countries: undermining local cultures, putting intellectual property rights ahead of human rights, promoting unhealthy diets and unsafe food technologies, unsustainable consumption; also environmental degradation and labour exploitation.</li>
-<li><b class="k">Corporate social responsibility (CSR)</b>: conduct business ethically, guided by moral principles. Jack Welch of General Electric: the "mirror test." Johnson &amp; Johnson's <i>Our Credo</i> (1945), translated into dozens of languages. Complication: <b class="k">which society?</b> (home, other developed, developing). United States sanctions threats on Bangladesh garments left thousands of child workers worse off. Multinational firms may rely on country managers ad hoc; global firms create policy at headquarters.</li>
-<li><b class="k">Convergence</b>: the coming together of previously separate industries and categories. Sony's early record-company and film-studio acquisitions were <b class="k">not</b> convergence (industries still separate then); today Sony is in the "bits" business competing with Dell, Kodak and Nokia. Kodak now competes with Gateway, Hewlett-Packard and telecommunications firms (phone cameras).</li>
-</ul>
-</section>
-</div>
-
-</div>
+<div id="panels"></div>
 
 <!-- exam area (rendered for current lecture) -->
 <div class="ex" id="examArea">
@@ -814,12 +482,449 @@ const TF=[
 [15,"Because of convergence, Kodak's competitors now include Gateway and Hewlett-Packard.",true,"Competition also comes from telecommunications."],
 [15,"Cell phone cameras that post photos to the web show Kodak facing competition from the telecommunications industry.",true,"Another convergence example."]
 ];
+const NOTES={
+8:{lead:"Bottom line: entry modes trade off control against resource commitment. More resources committed means more control and less flexibility. Use low-commitment modes when perceived uncertainty is high.",
+trivia:"Opening trivia: bat soup in Palau, a whole fruit bat simmered in coconut milk, ginger, garlic, onions and local spices, served with wings and face visible. Once a subsistence food for island communities, it is now mostly served at cultural events or to tourists.",
+H:[
+{h:"Foreign market entry modes",s:[
+{t:"Three major strategies",d:"A company expands into a foreign country through one of three major strategies, each with several modalities: export-based, manufacturing-based and relationship-based entry.",x:["Export-based: indirect exporting, direct exporting, establishing a sales office abroad, licensing, franchising","Manufacturing-based: joint venture, acquisition, greenfield operation","Relationship-based: contract manufacturing, strategic alliances, countertrade"],n:"Licensing and franchising are filed under <b>export-based</b> entry in this lecture, and contract manufacturing is <b>relationship-based</b>, not manufacturing-based."}]},
+{h:"Export-based entry",i:"The product is manufactured in the domestic market or a third country, then transferred directly or indirectly to the host market. It is the <b>most common mode of initial entry</b>, driven by a desire to sell overseas with the <b>minimum commitment of resources</b>.",s:[
+{t:"Triggers of exporting",d:"Exporting is prompted by (1) an unsolicited order from a buyer in a foreign country, or (2) a domestic customer that expands internationally and places an order for its international operations.",x:["Ben & Jerry's: early international exposure began passively when distributors and tourists made unsolicited inquiries to bring the ice cream to Canada and parts of Europe","\"Domestic client pull\": mid-sized parts suppliers export because a giant domestic client such as Ford or General Electric opens a factory overseas and says \"ship the same parts to our new plant\"; the supplier becomes an exporter overnight without a foreign marketing campaign"]},
+{t:"Indirect exporting",d:"The simplest and lowest-cost method of entry for firms with little inclination or few resources for international marketing. The firm is not really engaged in global marketing because the sale is like a domestic sale. Main methods: domestic purchasing; export management company or export house; piggybacking; consortia.",x:[]},
+{t:"Domestic purchasing",d:"Some firms do not realize their products have export value until a foreign buyer approaches them. The foreign buyer makes the initial contact, purchases the product, then exports, markets and distributes it in one or more overseas markets.",x:["The Body Shop sourced naturally occurring ingredients for its toiletries and cosmetics from deprived regions of the world"]},
+{t:"Export management company (EMC) or export house (EH)",d:"Specialist companies acting as the export department for a range of companies. They take orders from foreign buyers and provide indirect access to international market information and contacts. Because they are paid by commission, they may concentrate on products with <b>immediate sales potential</b>.",x:[]},
+{t:"Piggybacking",d:"An established international distribution network of one manufacturer (the carrier) carries the products of a second manufacturer (the rider), who \"rides on the back\" of the carrier's reputation, contacts and administration with little direct investment. The carrier is paid by commission (acts as an <b>agent</b>) or buys the product outright (acts as an <b>independent distributor</b>).",x:["Carrier: Shell and Union Carbide. Rider: DuPont. Product: agrochemicals and crop protection. DuPont ran its own distribution for heavy industrial chemicals but routed its agrochemicals in Thailand through Shell's and Union Carbide's existing channels to agricultural buyers"]},
+{t:"Consortia",d:"Smaller exporters band together to sell related or unrelated products abroad; used by micro, small and medium enterprises (MSMEs) whose resources are limited.",x:["Phyto Uruguay: an alliance of nine small family firms processing aromatic and medicinal herbs. Individually none could meet the volumes of international pharmaceutical distributors; together they guaranteed a stable, continuous supply"]},
+{t:"Direct exporting",d:"The firm itself contacts buyers abroad, whether independent agents, distributors or its own subsidiaries, and sets up its own export sales organization responsible for overseas sales. It requires greater commitment of resources and gives greater control over the conditions of sale. It is the <b>dominant form of foreign market involvement for small- and medium-sized firms</b>.",x:["Profood International Corporation exports Philippine dried mango to Japan","Lucky Innovative Manufacturing Corporation exports Philippine-made leather gloves to the United Kingdom"]},
+{t:"Direct marketing (a variant of direct exporting)",d:"Includes mail order and telemarketing; a new but rapidly expanding mode of foreign entry, useful for small businesses.",x:[]},
+{t:"Establishing a sales office in the overseas market",d:"Lets the manufacturer control not only selling but also its promotional program, and lets it set up and control its own distribution channels.",x:["Apple manages its non-Americas sales (Europe, Middle East, India, Asia-Pacific) through Apple Sales International, based in Ireland"]},
+{t:"Licensing",d:"A contractual arrangement in which the licensor makes an asset available to the licensee in exchange for royalties, license fees or other compensation. The asset may be a trade secret, brand name and product formulation, or company name. Firms with advanced technology, know-how or a strong brand can add profit with little initial investment.",x:["Film, television and sports: Disney, the Olympic Games Committee, Manchester United Football Club","Global licensed merchandise market in 2023: US$269.93 billion","The Simpsons: most successful licensed television show in history, over US$8 billion in sales","Hollywood: international box office is 70% to 80% of a major studio's theatrical revenue","Fashion: Prada, Prada Linea Rossa and Miu Miu entrust EssilorLuxottica with developing, producing and distributing their eyewear. Designers license to enter categories outside their main skills (perfume, cosmetics, eyewear, shoes) without paying for factories, earning royalties on sales"]},
+{t:"Franchising",d:"Favoured by specialty retailing and a cornerstone of growth in fast food. Popular because it allows quick international expansion with less financial risk, and local partners understand regional laws, consumer habits and cultural preferences better than a foreign corporate team.",x:["The Body Shop: 2,500 stores in 80+ countries with 30+ head franchise partners (April 2024)","McDonald's: 45,000 restaurants in 120+ countries (13,706 in the United States)","Most of the top global franchises in the 2026 ranking are in the food industry"]},
+{t:"Product and trade name franchising",d:"The franchisee uses the franchisor's product and trade name.",x:["Gas stations: Shell, Exxon","Soft drink bottlers: Coca-Cola, Pepsi"]},
+{t:"Business format \"package\" franchising",d:"The franchisee receives the whole business format as a package.",x:["Fast food: McDonald's, Subway","Coffee shops: Starbucks"]},
+{t:"Questions to ask before expanding overseas",d:"Will local consumers buy your product? How tough is local competition? Does the government respect trademark and franchisor rights? Can profits be easily repatriated? Can you buy all supplies locally? Is commercial space available and affordable? Are local partners financially sound and do they understand franchising?",x:[]},
+{t:"Franchising in China",d:"China's <b>\"2+1\" legal rule</b>: foreign franchisors must directly own 2 or more stores for a minimum of 1 year before franchisees can take over. Intellectual property protection is also a concern.",x:["July 2011: an American blogger in Kunming exposed fake Apple Stores so convincing that even employees believed they worked for Apple. The sign read \"Apple Store,\" whereas real stores display only the fruit logo"]}]},
+{h:"Manufacturing-based entry (foreign direct investment)",i:"Often called foreign direct investment; it ranges from limited equity involvement to total ownership of the overseas operation.",s:[
+{t:"Foreign direct investment (FDI)",d:"A lasting ownership stake and controlling interest by a company, individual or government in a business in another country. Investors typically own <b>at least 10%</b> of voting stock, giving them a voice in management. Unlike passive stock trades, it builds a direct, ongoing economic link, and investors contribute capital plus technology, management skills and operational expertise.",x:["IKEA (Ingvar Kamprad Elmtaryd Agunnaryd) spent nearly US$2 billion to open stores in Russia","LG (Lucky-Goldstar) Electronics bought a 58% stake in Zenith Electronics"]},
+{t:"Joint venture",d:"An entry strategy for a single target country in which partners share ownership of a <b>newly created business entity</b>. Attractions: sharing of risk; complementary technology or management skills; faster market entry; <b>circumvents foreign ownership restrictions</b>. Disadvantages: risk of conflict between partners; communication and management problems from cultural differences.",x:["BMW (Bayerische Motoren Werke) Brilliance: Germany's BMW and China's Brilliance Auto make cars tailored to China","Tata Starbucks: Starbucks and India's Tata Group expanded the chain across India","Failure: Danone (French food multinational) and Wahaha (China's largest bottled-water marketer) formed a joint venture in 1996. By 2005 Danone found Wahaha's founder had set up parallel \"mirror companies\" making identical products through the joint venture's channels and brand, bypassing profit sharing. Over a dozen lawsuits and arbitrations followed; Danone exited in 2009 by selling its 51% stake back to Wahaha"]},
+{t:"Acquisition",d:"Entering an overseas market by acquiring an existing company. Used by <b>cash-rich multinationals</b>; beyond the resources of small- and medium-sized firms. Enables rapid entry through an established distribution channel and customer base. Desirable where the industry is highly competitive or entry barriers are substantial. Requires careful research in case equipment is outdated, assets are overvalued, labour laws inhibit change, or intellectual assets cannot be protected.",x:["Tata Motors (India) bought Jaguar and Land Rover from Ford in 2008 to enter the global luxury car market","Geely (China) bought Volvo Cars from Ford in 2010 to gain safety technology and a foothold in Western markets"]},
+{t:"Greenfield operation",d:"The firm builds its own manufacturing plant overseas with its own funds. It can use the <b>latest production technologies</b> and choose the most attractive location for labour costs, local taxes, land prices and transportation.",x:["Tesla's Shanghai Gigafactory, a wholly owned greenfield venture making electric vehicles for China","Dyson's new global headquarters and advanced manufacturing in Singapore, built new rather than acquired"]}]},
+{h:"Relationship-based entry",i:"These modes rely more on creating relationships; a considerable degree of cooperation is needed for success.",s:[
+{t:"Contract manufacturing",d:"The firm contracts production to a local manufacturer but <b>retains control over marketing</b>. Suitable where the market does not justify a manufacturing operation and import barriers are high. Because brand name and reputation are involved, quality control to the contracting company's standards is required.",x:["Nike designs and manages all global marketing and endorsements; independent factories, mainly in Asia, make the products","IKEA designs flat-pack furniture and runs the stores; a network of independent third-party suppliers produces it"]},
+{t:"Cooperative manufacture",d:"An increasingly common form of contract manufacture: various parts are produced in different countries, or different functions are carried out in different countries.",x:["Airbus aircraft: parts produced in different countries","Fujitsu and NEC (Nippon Electric Company): research and development in one country, components in another, assembly in a third, servicing in a fourth"]},
+{t:"Strategic alliances",d:"Collaborations between firms in various countries to exchange or share value-creating activities. Partners may be local competitors that see collaboration as necessary to enter an overseas market, or firms with complementary activities. Alliances may cover joint research and development, shared manufacturing, common distribution or any other value-chain activity. In <b>distribution alliances</b>, members use an existing distribution network.",x:["Star Alliance: United Airlines, SAS (Scandinavian Airlines), Air Canada, Lufthansa, Varig, Thai International, Air New Zealand and Ansett Australia pool route information, share frequent-flyer programs and code-share flights"]},
+{t:"Countertrade",d:"Links an import and an export transaction in reciprocal exchange, with limited or no transfer of funds. You cannot have the import transaction without the export transaction.",x:[]},
+{t:"Barter",d:"A direct, non-cash exchange of goods or services of equal value between two parties.",x:["PepsiCo traded Pepsi syrup for Stolichnaya vodka with the Soviet Union during the Cold War because the ruble was not freely convertible"]},
+{t:"Counterpurchase",d:"An exporter sells goods to a nation and agrees, in a <b>separate contract</b>, to buy <b>unrelated</b> goods from that same nation.",x:["Entering India, PepsiCo used part of its local profits to buy local tomatoes, exported for its Pizza Hut operations overseas"]},
+{t:"Buy-back",d:"A firm builds a plant, supplies equipment or provides technology to a foreign country and accepts a percentage of the <b>plant's output</b> as payment.",x:["An industrial firm builds a chemical or salt-processing plant in a developing nation and is paid in the processed commodities it produces"]},
+{t:"Offset",d:"An exporting company agrees to source local components, invest locally, or allow partial manufacturing or assembly within the buying country.",x:["Brazil bought fighter jets from a Swedish defence firm on condition that part of the assembly and manufacturing took place in Brazil"]}]},
+{h:"Evaluation of entry modes",s:[
+{t:"Control vs resource commitment trade-off",d:"Entry methods involve different combinations of capital investment (resource commitment), perceived uncertainty and desired managerial role (control). Modes with less resource commitment should be used where uncertainty is perceived to be high. More resources committed means more control; less commitment means more flexibility.",x:["From lowest to highest control and commitment: indirect export → direct export → licensing/franchising → contractual arrangements → joint ventures → wholly owned production subsidiary","Indirect exporting: lowest control, least resources, most flexibility. Wholly owned subsidiary: enormous resource commitment for a high degree of control"]}]}
+]},
+
+9:{lead:"Bottom line: Porter's diamond has four determinants plus two external variables (chance and government). Domestic rivalry is the most powerful influence; government can improve or lessen advantage but cannot create it.",
+H:[
+{h:"Porter's theory of national competitive advantage",s:[
+{t:"The national diamond",d:"Porter's theory is based on analysing the characteristics of the national environment. It identifies four sets of variables (the national diamond) that influence firms' ability to establish and sustain competitive advantage in international markets.",x:["Four determinants: factor conditions; demand conditions; related and supporting industries; firm strategy, structure and rivalry","Two external variables: chance and government"]}]},
+{h:"Factor conditions",i:"A country's endowment with resources; factor resources may be created or inherited. Five categories: human, physical, knowledge, capital and infrastructure resources.",s:[
+{t:"Human resources",d:"Quantity of workers, their skills, wage levels and overall work ethic. Countries with abundant low-wage workers have an advantage in labour-intensive products, but may be at a disadvantage in sophisticated products requiring highly skilled workers who can work without extensive supervision.",x:[]},
+{t:"Physical resources",d:"Availability, quantity, quality and cost of land, water, minerals and other natural resources. Country size and location also matter: proximity to markets and supply sources and transportation costs are strategic.",x:["Finland will never be a major citrus producer, no matter what government and industry do"]},
+{t:"Knowledge resources",d:"A significant population with scientific, technical and market-related knowledge; usually a function of the number of research facilities and universities. Important for sophisticated products and services and for sophisticated markets.",x:["Germany's leadership in chemicals is tied to top university chemistry programs, advanced scientific journals and apprenticeship programs"]},
+{t:"Capital resources",d:"Countries vary in the availability, amount, cost and types of capital. The nation's savings rate, interest rates, tax laws and government deficit affect capital availability.",x:[]},
+{t:"Infrastructure resources",d:"Availability and cost of banking, health care, transportation and communications systems. More sophisticated industries depend more on advanced infrastructure. Advantage accrues if the mix of factors supports a generic strategy: low-cost production or a highly differentiated product.",x:[]},
+{t:"Selective factor disadvantages",d:"Competitive advantage may also be created indirectly by nations that have selective factor disadvantages.",x:["The absence of suitable labour may force firms to develop mechanization that gives the nation's firms an advantage"]},
+{t:"Factor mobility",d:"The most enduring competitive advantages come from factors with the <b>least mobility</b>. Technology and loosened currency restrictions have improved capital flows, so capital availability is no longer a stable advantage.",x:["Mobility from low to high: climate, physical infrastructure, natural resources, educational system, human resources, technological infrastructure, capital"]}]},
+{h:"Demand conditions",i:"The nature of home demand determines the rate and nature of improvement and innovation. It either trains firms for world-class competition or fails to prepare them.",s:[
+{t:"Composition of home demand",d:"Determines how firms perceive, interpret and respond to buyer needs. Advantage comes when home demand sets the quality standard and gives local firms a better, earlier picture of buyer needs than foreign rivals have.",x:[]},
+{t:"Size and pattern of growth",d:"When the home market can absorb production and added capacity, firms worry less about investing in large-scale facilities and expensive research and development programs; large-scale facilities are an advantage in global competition.",x:[]},
+{t:"Rapid home market growth",d:"An incentive to adopt new technologies faster and build large, efficient facilities. <b>Early home demand</b> lets local firms get established in an industry sooner than foreign rivals.",x:[]},
+{t:"Push or pull into foreign countries",d:"Whether a nation's people and businesses go abroad and then demand the nation's products and services there.",x:["When United States auto companies set up foreign operations, the auto parts industry followed (the same is true for Japan's auto industry)","Overseas demand for United States engineering firms after World War II created demand for United States heavy construction equipment (Caterpillar)"],n:"\"Auto makers go abroad and parts makers follow\" is a <b>demand condition</b>, not related and supporting industries."}]},
+{h:"Related and supporting industries",s:[
+{t:"Related and supporting industries",d:"A nation has an advantage when it is home to internationally competitive industries related to, or supporting, other industries. Access depends on proximity in physical distance and cultural similarity. The advantage comes not from the inputs but from <b>contact and coordination</b> with suppliers, so value-chain linkages are optimized; these may not be available to foreign firms.",x:["Italian leadership in gold and silver jewellery, sustained partly by local makers of jewellery-making machinery","Japan's strong electronics industry (which buys semiconductors) draws semiconductor production to the same area","Switzerland's pharmaceutical industry grew partly from its large synthetic dye industry; the therapeutic effects of dyes led to pharmaceutical companies"]}]},
+{h:"Firm strategy, structure and rivalry",s:[
+{t:"Domestic rivalry",d:"The <b>most powerful influence</b> on competitive advantage. Vigorous domestic competition forces firms to be more efficient, adopt cost-saving technology, shorten development time and better motivate and control workers. It weeds out inferior technologies, products and practices, leaving only the most efficient firms. Its absence creates complacency and eventual noncompetitiveness.",x:["The fierce rivalry among BASF (Badische Anilin- und Sodafabrik), Hoechst and Bayer in Germany's pharmaceutical industry"]},
+{t:"Management styles and structure",d:"Differences in management styles, organizational skills and strategic perspectives create advantages and disadvantages.",x:["Germany: hierarchical structure, managers from technical backgrounds, most successful in industries demanding disciplined structures (chemicals, precision machinery)","Italy: firms look and run like small family businesses, stressing customized products, niche markets and flexibility"]},
+{t:"Rivalry pushes firms abroad",d:"Strong domestic rivalry eventually pushes firms to international markets to support expansion in scale and research and development.",x:["Japan"]}]},
+{h:"Two final external variables",s:[
+{t:"Chance",d:"Chance events shape the competitive environment, but nations exploit them only if their diamonds support it.",x:["Canadian researchers first isolated insulin but could not make it an internationally competitive product","The United States had advanced specialized factor conditions, notably Eli Lilly's large-scale manufacturing and processing, allowing mass purification with acidified acetone and fast scale-up","Denmark had world-class fermentation, enzyme and veterinary expertise from its brewing (Carlsberg) and dairy sectors, supporting the precision chemistry needed"]},
+{t:"Government",d:"Not a determinant but an <b>influence on the determinants</b>, through policy on labour, education, capital formation, natural resources and product standards. By reinforcing determinants where a nation has advantage, it improves firms' position. Government can improve or lessen competitive advantage, but <b>cannot create it</b>.",x:[]}]},
+{h:"Competitive advantage and generic strategies",i:"Porter's framework rests on two sources of competitive advantage: low cost and differentiation, applied to a broad market or a narrow target.",s:[
+{t:"Cost leadership (broad market)",d:"The industry's low-cost producer in broadly defined markets or across a wide product mix. Requires the most efficient facilities (scale or technology) and the largest share to get the lowest unit cost. Experience brings further refinements and cost cuts; cost leadership supports lower prices, especially late in the product life cycle.",x:["Amazon: economies of scale through robotic fulfilment networks and advanced data computing","IKEA: flat-pack designs, high-volume sourcing from low-wage regions, customer self-assembly"]},
+{t:"Differentiation (broad market)",d:"A product with actual or perceived uniqueness in a broad market.",x:["Apple: sleek design, high-end materials, a closed software ecosystem","Tesla: all-electric vehicles, advanced battery technology, clean energy"]},
+{t:"Cost focus (narrow target)",d:"Creating more value for a narrowly targeted segment through better understanding of its needs; a lower cost position lets the firm offer that segment lower prices than competitors. A narrow focus can be combined with either cost or differentiation.",x:["IKEA: \"Their market is finite because it is so narrow. If you don't want contemporary knock-down furniture, it's not for you.\""]},
+{t:"Focused differentiation (narrow target)",d:"Offering a narrow target market the perception of product uniqueness at a premium price.",x:["Rolex Submariner: proprietary waterproof engineering, Oystersteel, mechanical precision; Rolex limits supply and never discounts"]}]},
+{h:"Red and blue ocean strategies",s:[
+{t:"Kim and Mauborgne's study",d:"The ocean is a metaphor for the competitive space a firm swims in. Based on <b>150 strategic moves</b> over more than 100 years (1880–2000) in <b>30 industries</b>. Because markets and companies change over time, the correct criterion is the <b>strategic move</b>, not the company or the industry.",x:[]},
+{t:"Red ocean",d:"Frequently accessed market spaces with well-defined products and known competitors, where competition is based on price, product quality and service. An old paradigm representing all industries in existence today. Cut-throat competition leaves \"a bloody red ocean of rivals fighting over a shrinking profit pool,\" with incremental yet easily comparable value propositions for the same customers.",x:[]},
+{t:"Blue ocean",d:"Products not yet well-defined, competitors not structured, market relatively unknown. Firms beat competition by developing value innovations that create <b>uncontested market space</b>: identify an unserved set of customers and deliver a compelling new value proposition, reconfiguring the offer to balance customer needs with economic cost. Adopters believe head-to-head competition is no longer valid for sustained, profitable growth; the blue ocean is \"the unserved, unstructured demand that is all around us.\"",x:["The Body Shop created a new market space for natural beauty products in an industry that historically competed on glamour"]},
+{t:"Value innovation",d:"The key principle of blue ocean strategy: pursuing low cost and differentiation simultaneously.",x:["Nintendo Wii (2006): cut costs by dropping the hard disk and DVD (digital versatile disc) functions and reducing processing and graphics quality","Differentiated with a wireless motion controller enabling fitness and group play","Escaped the red ocean against PlayStation and Xbox, reaching non-gamers, the elderly and parents with young children at an affordable price"]}]}
+]},
+
+10:{lead:"Bottom line: the international product trade cycle is a trap only if the product does not change. Innovators stay ahead through innovation, process research and development, non-price promotion, strong dealer networks and specialization.",
+H:[
+{h:"International product trade cycle model",s:[
+{t:"The model",d:"Describes the relationship between the product life cycle (PLC), trade and investment, and how sequential international market development affected trade patterns and production location in textiles, consumer electronics and other industries from 1950 to the mid-1970s. Across the introductory, growth and mature stages, high-income countries begin as exporters; production then shifts to middle-income and finally low-income countries, which become exporters.",x:[]},
+{t:"The video cassette recorder (VCR) history",d:"The lecture's case of the full cycle.",x:["Mid-1970s: Sony, JVC (Victor Company of Japan) and others made recorders for home and export; United States and European buyers of Beta and VHS (Video Home System) recorders were buying Japanese-made goods even under local brands like RCA (Radio Corporation of America) and Zenith","Mid-1980s: South Korea's Goldstar and Samsung began production to use lower labour and factor costs; production outside Japan marked <b>phase 2</b>. Japan and South Korea supplied high-income markets","<b>Phase 3</b>: design, technology and demand stabilized; low-income production displaced high-income production. By the early 1990s Americans could buy South Korean recorders for US$99","1996: Japan's imports exceeded its exports for the first time; the cycle was complete. Japan's response: new products (personal stereos, camcorders, digital versatile disc players, high-definition television)"]},
+{t:"The trade cycle as a trap",d:"The model is an empirical record reflecting many United States and European consumer-electronics firms that, facing high wages, abandoned world-class home production. Shifting production or ceding share to low-cost producers may focus on the wrong dimension: a firm obsessed with cutting costs may trail rivals in innovation, features, processes and quality. Executives act as if the cycle is inevitable, but it is inevitable <b>only if the product does not change</b>. Innovators keep factories close to home customers and compete through efficient processes: constant investment in process research and development, employee training and productivity programs.",x:[]},
+{t:"Validity of the international product life cycle (IPLC)",d:"More applicable to products tied to an emerging technology that provide <b>functional rather than aesthetic</b> value and satisfy basic needs common across the world.",x:["Semiconductors: started in the United States, diffused to the United Kingdom, France, Germany and Japan, now Hong Kong, Taiwan and other Asian countries","The United States once exported typewriters, adding machines and cash registers; it now imports simple versions and exports only sophisticated electronic ones","Washers fit the theory better than dryers","Dishwashers are not useful where labour is cheap, so they are unlikely to diffuse as predicted"]}]},
+{h:"Product policy",s:[
+{t:"Cost advantage and labour costs",d:"The IPLC emphasizes cost advantage; United States firms can hardly match labour costs in low-wage nations, so the innovator must keep product cost competitive by cutting labour cost through automation and robotics.",x:["California, United States US$16.90 an hour; Japan US$7.00–7.71; South Korea US$7.34; Philippines US$1.50–2.00; Nepal US$0.63","General Motors integrated artificial-intelligence-driven robotics and automated guided vehicles, saving about US$2 billion a year","Tesla (per the slide) rolled out over 750,000 mobile robotic drives (Kiva systems) and robotic arms \"Sequoia\" and \"Sparrow,\" cutting warehouse costs about 20% and order processing from hours to minutes"]},
+{t:"Dropping features buyers don't value",d:"Use research to remove costs that buyers do not see as important.",x:["Chrysler Neon: small-car owners felt power windows were not critical, so it used crank windows","Buyers did not see a 4-speed automatic as special, so Chrysler adapted an existing 3-speed, saving over US$300 million"]},
+{t:"Local manufacturing as entry and springboard",d:"Manufacturing in other countries minimizes transport costs and entry barriers and indirectly slows potential local competitors from building plants; those countries can be springboards to the whole region.",x:["Ford Tracer: built in Taiwan for the Canadian market and in Mexico for the United States market"]},
+{t:"Outsourcing",d:"Buying parts or whole products from other manufacturers while keeping your own brand name. A modification: producing components, or having them made under contract, in different countries.",x:["Stereo components sold in the United States were made in Japan, Taiwan and South Korea","Toyota owns a stake in Subaru; they co-developed the Toyota bZ4X and Subaru Solterra","Lenovo designs and assembles its computers but sources chips from Intel and AMD (Advanced Micro Devices), graphics from NVIDIA and AMD, sound and network chips from Realtek, and memory and displays from Samsung, SK Hynix and AU Optronics"]},
+{t:"Moving to sophisticated models at maturity",d:"In the maturity stage the innovator's comparative advantage is gone; it should switch from simple versions to sophisticated models or new technologies to escape cut-throat competition.",x:["Netflix: flat-rate mail-order discs matured and Blockbuster copied it, so Netflix moved into streaming; when streaming grew crowded (Disney+, Amazon), it moved into high-budget original content"]},
+{t:"Making your system the industry standard",d:"For high-tech products, it may pay to make your system the industry standard even if that means helping competitors through licensing; otherwise rivals may build an incompatible, superior system.",x:["Google acquired Android and released its source code free to Samsung, HTC (High Tech Computer Corporation) and LG (Lucky-Goldstar) through the Open Handset Alliance to fight Apple's iPhone. Android now powers over 70% of smartphones"]}]},
+{h:"Pricing policy",s:[
+{t:"Premium price at introduction",d:"Initially the innovator can behave as a monopolist and charge a premium.",x:["iPhone 2007: multi-touch and the App Store; US$499–599 on contract; Apple captured nearly all global smartphone profits while rivals took years to catch up"]},
+{t:"Adjusting price downward later",d:"The price must be adjusted downward in later stages to discourage newcomers and maintain market share.",x:["Tesla Model 3 and Model Y enjoyed a near-monopoly in premium electric vehicles (2018–2022); by 2023 BYD (Build Your Dreams), Geely and Xiaomi exported cheaper models, and Tesla cut global prices 10% to 20% several times"]},
+{t:"Imitation risk",d:"Complex products can quickly become easily copied commodities suited to intensive distribution, where Asian producers thrive.",x:["IBM (International Business Machines) thought its personal computer was too complex for Asian imitators; it soon became a standardized commodity","Nike, Adidas, New Balance and Converse shoes are frequently cloned"]},
+{t:"The last stage",d:"In the last stage it is not practical to keep a low price because of competitors' cost advantage; an above-the-market price is feasible only with top-quality or sophisticated products.",x:[]}]},
+{h:"Promotion policy",s:[
+{t:"Non-price promotion from the outset",d:"The innovator's initial edge is its unique product and premium price; against imitators, uniqueness can be kept only through superior quality, style or services. It must plan a non-price promotional policy at the outset, promoting the product as premium with a high-quality image.",x:["Vitamix keeps its US$400–700 price with aircraft-grade stainless steel blades and commercial-grade motors that last decades"]},
+{t:"Start premium, trade down later",d:"A high-quality reputation lets the firm later trade down with a simpler version while keeping the most profitable high-priced segment. Never let the product become a commodity where price is the only buying motive.",x:[]},
+{t:"Differentiation and image",d:"Product differentiation, not price, insulates the firm from the crowded, low-profit segment; image is a much different proposition.",x:["Aprica strollers: designed by artists for style-conscious mothers, promoted as \"anatomically correct\" to avoid hip dislocation, using snob appeal and comfort against Taiwanese and Korean imitators","Hermès: five-figure prices through hand-stitched craftsmanship and elite prestige"]}]},
+{h:"Distribution policy",s:[
+{t:"Strong dealer network as defence",d:"A strong dealer network gives the innovator a good defensive strategy.",x:["Coca-Cola and Pepsi bottling and distribution networks dominate shelf space and store execution, physically crowding out innovative beverage startups before they reach scale"]},
+{t:"Invite the enemy in",d:"When it is too late or futile to keep an enemy out, the enemy should be invited in.",x:["Toyota's joint venture BYD Toyota EV (electric vehicle) Technology builds the Toyota bZ3 with BYD batteries, motors and software","Samsung makes OLED (organic light-emitting diode) screens and memory chips for the iPhone but does not assemble it"]},
+{t:"Become a specialist",d:"In the final stage of the international product life cycle, the innovator must become a specialist, not a generalist.",x:["Apple did not make cheap computers for everyone; it focused on creative professionals and premium consumers who value design, ecosystem and security"]},
+{t:"Add features and services",d:"To achieve distinction, add product features or more services. The signal: the product becomes so standardized that it can be made in many less developed countries.",x:["Nike invests in features (Air cushioning, Flyknit, self-lacing) and services (Nike Run Club app, Nike By You design, digital memberships)"]}]},
+{h:"Product standardization",s:[
+{t:"Definition",d:"A product originally designed for a local market is exported with virtually no change, except translation and other cosmetic changes.",x:[]},
+{t:"Arguments for standardization",d:"Simplicity and economies of scale (easy to understand, implement and cost-effective); consistent company and product image; compatibility through industry specifications.",x:["McDonald's: the McDonald brothers' 1940s kitchen assembly line and strict cooking times make a Big Mac taste the same in Tokyo and New York","The Universal Serial Bus Implementers Forum (Apple, Intel, Microsoft, HP or Hewlett-Packard) standardized the Universal Serial Bus Type-C connector for data and power"]},
+{t:"Obstacles to uniformity",d:"Barriers to standardized international marketing span four factors across the marketing mix.",x:["Economic: varied income levels (product, price); different retail structures (distribution); media availability (promotion)","Cultural: consumer tastes and habits; price negotiating habits; shopping habits; language and attitude differences","Competitive: nature of existing products; competitors' costs and prices; competitors' monopoly of channels; competitors' budget and appeal","Legal: product regulations; price controls; restrictions on distribution; advertising and media restrictions"]}]},
+{h:"Product adaptation",s:[
+{t:"Mandatory adaptation",d:"Required by government standards, electrical current standards, measurement standards, and product standards and systems.",x:[]},
+{t:"Government regulation",d:"Governments impose rules products must meet before sale.",x:["Seat belts, airbags and backup cameras in new cars; graphic health warnings on tobacco","Indonesia requires 40% local content in mobile phones; it blocked the iPhone 16 until Apple pledged over US$300 million for local plants and a research centre, then certified 20 Apple products","European Union Regulation 1169/2011: food producers must visually emphasize 14 major allergens (nuts, milk, mustard, celery and others) with bold type, contrasting colour or shading"]},
+{t:"Electrical current standards",d:"Different phase, frequency and voltage standards can harm products designed for use in the United States.",x:[]},
+{t:"Measurement systems",d:"The United States uses the imperial system (feet, pounds); most countries use the metric system.",x:["In 1989 the European Union extended the deadline for phasing out certain supplementary imperial units"]},
+{t:"Operating systems",d:"Television operating systems differ.",x:["Listed on the slide as \"American PAL, French SECAM and German PAL\" (PAL: Phase Alternating Line; SECAM: Séquentiel Couleur à Mémoire)"]},
+{t:"Optional product modification",d:"A more complex and difficult decision based on the marketer's discretion.",x:["McDonald's keeps core items but changes menus: McAloo Tikki in India, Teriyaki burger in Japan, McSpaghetti in the Philippines","IKEA introduced smaller furniture to fit compact urban Chinese homes"]},
+{t:"Physical distribution",d:"Modifying products so they move at the lowest cost.",x:["Narrow roads, doorways, stairways or elevators cause problems for large or assembled products; a slight modification eases movement"]},
+{t:"Local use conditions: climate",d:"Products adapted to climatic conditions.",x:["Drought-tolerant, heat-resilient corn and wheat seeds","Middle East vehicles with heavy-duty air filters, modified cooling and special clutches against dust and heat","Prada formulas with hyaluronic acid and ectoin adjusting to humidity and UV (ultraviolet) stress"]},
+{t:"Local use conditions: space",d:"Space constraints in homes.",x:["Sears refrigerators redesigned smaller without losing capacity for compact Japanese homes"]},
+{t:"Consumer demographics and physical appearance",d:"Physical characteristics affect product use.",x:["Levi's offers inseams from 26 to 36 inches for the same waist size"]},
+{t:"User's habits",d:"How consumers actually use products.",x:["Japanese prefer pencils, so copiers had to copy light pencil lines","Whirlpool added a \"Sari Cycle\" so long saris do not tangle and tear in Indian washing machines"]},
+{t:"Price and income",d:"United States products tend to be expensive while foreign incomes are lower; higher quality cannot overcome the price disadvantage. Firms reduce contents, remove nonessential parts, or both.",x:["Apple's iPhone SE (Special Edition): older bodies with newer chips for a lower entry price","Ford and General Motors base models in India and Latin America without infotainment screens, alloy wheels, sunroofs or advanced driver assistance"]},
+{t:"Historical preference, local customs and culture",d:"The <b>most arbitrary yet most important</b> reason for product change abroad; size, colour, speed, grade and source may be redesigned.",x:["Kodak altered its film for the Japanese idea of attractive skin tones","Asians and Europeans traditionally shop daily, so they prefer smaller refrigerators"]}]},
+{h:"Brand decisions",s:[
+{t:"Branding",d:"Branding transforms a commodity into a product.",x:["Chiquita bananas, Dole pineapples, Sunkist oranges, Morton salt","Arm & Hammer branded plain sodium bicarbonate and aggressively marketed its alternative uses"]},
+{t:"Branding and premium pricing",d:"Branding makes premium pricing possible through better identification, awareness, promotion, differentiation, consumer confidence, brand loyalty and repeat sales. It gives some insulation from price competition, but the firm must still check whether branding is worthwhile.",x:[]},
+{t:"Prerequisites for branding",d:"Quality and quantity <b>consistency</b> (not necessarily the best quality or greatest quantity); the possibility of differentiation; the importance consumers place on the attribute being differentiated.",x:["Nike's waffle sole made it the top-rated brand among serious joggers","On's CloudTec hollow-pod soles were inspired by experiments with pieces of garden hose"]},
+{t:"Avoiding negative connotations",d:"First find out whether a brand name has a negative meaning in the target market.",x:["Ford Pinto: crude slang for male genitals in Brazil","IKEA's Gutvik children's bed: a vulgar phrase in German","KFC (Kentucky Fried Chicken) \"finger-lickin' good\": \"eat your fingers off\" in China","Pepsi's \"come alive with Pepsi\": \"bring your ancestors back from the grave\" in China"]},
+{t:"Translation",d:"Translating the brand directly into the foreign language; achievable with languages using the same script as English, problematic with ideographic scripts such as Japanese or Mandarin.",x:[]},
+{t:"Transliteration",d:"Testing the brand to see whether it denotes the same meaning in another country as at home.",x:["Coca-Cola has no meaning in English, but in China it means \"tasty and happy\""]},
+{t:"Transparency",d:"Developing an essentially meaningless brand name to avoid problems of transliteration, translation and prior trademark registration.",x:[]}]}
+]},
+
+11:{lead:"Bottom line: services are growing fastest through digital delivery; they face heavy non-tariff barriers, are more culturally sensitive than goods, and are harder to standardize.",
+H:[
+{h:"Growth of global services trade",s:[
+{t:"Global figures",d:"Global services trade grew 10.5% in the first half of 2026, continuing the upward trend after a total of US$9.56 trillion in 2025.",x:[]},
+{t:"Digitally deliverable services",d:"Per the WTO (World Trade Organization), digitally delivered services now make up over half of all global services exports, including telecommunications, computer and information services.",x:[]},
+{t:"Digitization and AI (artificial intelligence)",d:"Cloud computing, artificial intelligence and high-speed internet make services that once needed physical presence fully cross-border.",x:[]},
+{t:"Travel and tourism resurgence",d:"Post-pandemic recovery sustains a wave of travel demand; consumers favour experiential spending (festivals, global sporting events, leisure travel) over physical goods.",x:[]},
+{t:"Corporate outsourcing and professional services",d:"Companies outsource back-office operations, legal services, human resources and customer support to competitive foreign markets to cut costs.",x:[]},
+{t:"The \"servicification\" of manufacturing",d:"Manufacturers shift to service-centric models, bundling products with subscription maintenance, software updates and remote monitoring.",x:[]}]},
+{h:"Importance of services",s:[
+{t:"Development and services",d:"The impact of services can be indirect. As countries develop economically they become more service-oriented. <b>Engel's law</b>: as incomes rise, people spend a smaller share on basic goods (food, clothing) and a larger share on services (travel, health, leisure). Richer nations' older populations create huge demand for medical and assisted-living care.",x:["Services make up roughly 80% of the United States economy, driven by finance, entertainment, healthcare and software"]},
+{t:"Services exports from poor countries",d:"Expanding much faster than goods exports, especially ICT-intensive (information and communication technology) services.",x:["The Philippines built a massive BPO (business process outsourcing) sector employing millions in call centres, medical transcription and software development"]},
+{t:"Leading exporters and importers (2026)",d:"The United States leads both lists.",x:["Exporters: 1 United States US$1.2 trillion; 2 United Kingdom US$718 billion; 3 Ireland US$565 billion; 4 China US$508 billion; 5 India US$328 billion","Importers: 1 United States US$910 billion; 2 China US$624 billion; 3 Germany US$400 billion; 4 Ireland US$380 billion; 5 United Kingdom US$350 billion"]}]},
+{h:"Economic and legal environment",s:[
+{t:"Exchange rates and economic conditions",d:"Like merchandise trade, services exports respond to relative economic conditions and exchange rates. Leisure travel is highly price-sensitive.",x:["When the Thai baht falls, luxury resorts, dining and procedures at hospitals such as Bumrungrad International become heavily discounted for visitors"]},
+{t:"Competition",d:"Competition for American service firms is a two-front battle between advanced European economies and fast-scaling Asia-Pacific hubs.",x:["Financial and banking services: London, Zurich, Frankfurt, Hong Kong and Shanghai, Singapore, Tokyo"]},
+{t:"Non-tariff barriers",d:"Services trade is subject to many non-tariff barriers.",x:["Local labour and content requirements; ownership restrictions; foreign exchange controls; employment bans; quotas; local standards; discriminatory taxation"]},
+{t:"Outright bans",d:"Marketers may face outright bans on investing in certain businesses.",x:["Foreign life insurers are not allowed in South Korea","China's foreign investment \"Negative List\" bars foreign capital in domestic news agencies, television networks and book publishing"]}]},
+{h:"Marketing mix adaptation",s:[
+{t:"Defining the service broadly",d:"Like a product, a service should be defined broadly.",x:["American Express sees itself not as a credit card business but in communications and information processing; its Phoenix, Arizona centre processed US$227.2 billion of transactions in 2025"]},
+{t:"Adapting services",d:"Services require adaptation from time to time for foreign markets.",x:["Subtitles or dubbing","Tokyo Disney added a Japanese restaurant for older patrons and covered more areas against rain and snow"]},
+{t:"Flexibility of service providers",d:"Providers have more flexibility than product makers because consumers find it harder to ascertain and compare service quality among suppliers.",x:["Running shoes can be compared on weight, price and reviews; a personal trainer can change a workout on the fly, and two clients paying the same fee cannot prove who got better service"]},
+{t:"Competitive pricing",d:"Prices must still be competitive, especially when services are standardized.",x:["Japanese banks took United States business from American and European banks with more attractive prices and discounts"]}]},
+{h:"Market entry strategies",s:[
+{t:"Preference for full control",d:"A service firm's low capital intensity and inseparability of production and consumption affect entry choice; service firms generally prefer <b>full-control modes</b>.",x:[]},
+{t:"Shared control for low asset specificity",d:"Firms with low asset specificity, facing rising integration costs or less ability to integrate, may relinquish control and seek shared-control ventures.",x:["Mid-sized e-commerce brands hand logistics to 3PL (third-party logistics) partners such as DHL (Dalsey, Hillblom and Lynn), FedEx or Shopify Logistics instead of buying fleets and hiring drivers"]},
+{t:"Acquisition plus management contract",d:"Combining an equity stake with the right to manage can speed entry.",x:["Four Seasons (Toronto), little known in Asia, paid US$122 million for 25% of Hong Kong-based Regent International Hotels plus rights to manage its 43 hotels in 17 countries, gaining Asian exposure that would otherwise have taken years"]}]},
+{h:"Issues in services exports",s:[
+{t:"Delivery",d:"Unlike goods, services exports can be <b>inbound</b>: the customer enters the provider's country to receive the service.",x:["Tourism","Education"]},
+{t:"Infrastructure requirements",d:"Services exports often depend on existing infrastructure in the market.",x:["Tourism needs airports and resorts","Financial services and call centres need telecommunications and information facilities"]},
+{t:"Greater protectionism",d:"Governments often see the service sector as culturally or strategically significant and protect it with non-tariff barriers or investment bans.",x:["North Korea limits the number of tourists","Indonesia's telecommunications monopoly"]},
+{t:"Economies of location",d:"Services tend to be more jointly demanded, supplied and consumed than goods, so it pays to concentrate some activities in certain cities or countries.",x:["Technology parks; banking, insurance and finance concentrated in Singapore, Tokyo and London"]},
+{t:"Quantifying services trade",d:"Services exports get less attention than goods because of their embedded nature; intangibility and variable location of delivery make volume hard to measure.",x:[]}]},
+{h:"Services exports and cultural sensitivity",s:[
+{t:"Why services are more culturally sensitive",d:"Services are delivered in real time; delivery involves interaction; they are people-specific; they are delivered in a cultural setting; customers judge the process as well as the outcome.",x:[]},
+{t:"Uncertainty avoidance and time orientation",d:"In cultures that avoid uncertainty, customers seek more control over the service encounter. The encounter is also influenced by whether the culture is oriented to the past, present or future.",x:[]},
+{t:"High-context vs low-context cultures",d:"Context influences whether customers emphasize process or outcome. In <b>high-context</b> cultures front-line employees are more likely to respond to customer wishes; in <b>low-context</b> cultures they implement management directives regardless of customer wishes.",x:["Asian airline check-in staff tend to be polite and flexible where possible","American staff are often inflexible and abrupt, citing company regulations"]}]},
+{h:"Services marketing and standardization",s:[
+{t:"Standardization of services",d:"There are fewer possibilities for standardizing services across countries than goods, but some services are more amenable than others.",x:["Netflix digital delivery is perfectly standardized: millions use the same interface, infrastructure and video-encoding pipelines","Hotel check-in scripts, cleaning protocols and bedding are highly standardized, but staff must adapt to complaints and late check-outs"]}]}
+]},
+
+12:{lead:"Bottom line: six factors shape the communication situation; country of origin and standardization are the two issues unique to international promotion; direct marketing, event sponsorship and product placement are special forms.",
+H:[
+{h:"Opening: brands and advertising facts",s:[
+{t:"Advertising facts",d:"The lecture opens with \"most beloved brands by generation\" and several advertising facts.",x:["Most expensive campaign: Chanel, US$33 million, of which US$3 million went to Nicole Kidman","Gum sales doubled when ads showed people chewing two pieces at once, because viewers copied them","Watches in ads are set to 10:10 so the hands frame the brand name and form a smiley face","\"Affective conditioning\": placing a product next to things people feel positive about, such as detergent with babies, sunshine and flowers"]}]},
+{h:"Factors affecting the communication situation",s:[
+{t:"Language differences",d:"A slogan or ad copy effective in one language may mean something different in another.",x:["General Motors' Vauxhall Nova did poorly in Latin America because \"Nova\" sounds like \"no go\"","A Danish company translated \"teats for baby's bottles\" as \"loose tits\""]},
+{t:"Economic differences",d:"Developing countries may have radios but not television sets; where literacy is low, written communication may be less effective than visual or oral communication.",x:["India has near-99% population access to radio because of its low infrastructure cost"]},
+{t:"Sociocultural differences",d:"Religion, attitudes, social conditions and education affect how people perceive their environment and interpret signals and symbols.",x:["In many Asian countries white is associated with grief, so detergent ads emphasizing whiteness must be altered"]},
+{t:"Media infrastructure",d:"Countries differ in the availability, reach, cost and effectiveness of media.",x:["India: thousands of high-circulation regional papers due to linguistic diversity (more than 100,000 to 146,000 daily newspapers, per the slide); Japan: a hyper-consolidated network of 103 daily newspaper operations","South Korea: advanced digital platforms, high-speed 5G (fifth-generation mobile) and omnipresent local apps like KakaoTalk","China bans Google, YouTube, Facebook and Instagram; advertisers use Baidu, WeChat and Douyin","Philippines: users average nearly 4 hours a day on social media; Japan's aging population averages only 51 minutes","Argentina legally limits television commercials to 12 minutes an hour; United States networks air 16–18 minutes. Regulated scarcity raises the cost of television slots","Meta CPC (cost per click): United States and Canada about US$0.97–2.69; Australia US$0.90; United Kingdom US$0.85; Germany US$0.80; India about US$0.15; Nigeria about US$0.12"],n:"India's radio reach is filed under <b>economic differences</b>; Argentina's ad cap and China's app ban are filed under <b>media infrastructure</b>, even though they sound legal."},
+{t:"Legal and regulatory conditions",d:"Local advertising rules and industry codes affect media selection and promotional content; many governments regulate content, language and sexism, and which products may be advertised. Tobacco and alcohol are the most heavily regulated. Developed economies stress protection from deceptive practices, false claims and predatory lending ads.",x:["The United States and New Zealand are the only industrialized nations allowing DTC (direct-to-consumer) prescription-drug advertising","United Kingdom: HFSS (high fat, salt and sugar) food ads banned from paid online media and blocked on television and on-demand services from 5:30 AM to 9:00 PM","São Paulo's 2007 \"Lei Cidade Limpa\" (Clean City Law): the first city outside the communist world with a near-complete outdoor ad ban; Citibank painted its building deep blue to be recognized from afar"]},
+{t:"Competitive differences",d:"Competitors vary by country in number, size, type and promotional strategy.",x:["Uber pulled out of Southeast Asia, unable to beat Grab and Gojek","Gojek is an Indonesian super-app (rides, motorbike taxis, food delivery, payments); promotion relies on hyper-local discounts, driver cash incentives and cash on delivery"]}]},
+{h:"Country of origin",i:"One of two issues unique to international promotion (the other is standardization vs differentiation).",s:[
+{t:"Effect on image",d:"Country of origin can add to or detract from a product's image depending on whether the country image is positive, negative or non-existent. With globalization, \"made in\" often no longer means what it implies; firms promote products with the country whose image is strongest.",x:["Volkswagen is now German-engineered rather than German-made","IKEA is Swedish-designed rather than Swedish-made","\"Yoplait is French for yogurt,\" but it is made in Australia"]},
+{t:"Ways to convey country of origin",d:"Through the brand name, a name that sounds like a language, the manufacturer's name, the logo or package, images, personalities or geographic association.",x:["Brand name: Alitalia Airlines","Sounds like a language: Lamborghini, Toyota","Manufacturer's name: Nippon Steel","Logo or package: the kangaroo in the Qantas logo","Images: beret and baguette for global bakery chains signalling French tradition","Personalities: BTS' (Bangtan Sonyeondan) Jin for Laneige","Geographic association: Fiji Water and Fiji's pristine environment"]},
+{t:"Halo construct",d:"Country image comes first, then beliefs, then attitudes; operates where consumers are <b>unfamiliar</b> with the product.",x:[]},
+{t:"Summary construct",d:"Beliefs and attitudes come first, from consumers' <b>experience</b> of products, and lead to an evaluation of, and conclusions about, the country of origin.",x:[]}]},
+{h:"Standardization vs differentiation",s:[
+{t:"Deciding on a global approach",d:"First establish how far the offer appeals to global customers: people who use global media, travel widely, have fairly homogeneous tastes and universal needs.",x:[]},
+{t:"Benefits of standardization",d:"Reduces communication costs (a very expensive global ad can be amortized over many markets); gives greater control over subsidiaries' promotion; helps maintain a consistent brand image.",x:[]},
+{t:"Luxury goods",d:"Standardized campaigns are more likely to succeed with luxury goods because of the nature of the customers and their affordability.",x:[]},
+{t:"Youth market",d:"Products for youth may suit standardized campaigns because of a growing global youth culture (music, film, communication), and youth have not yet internalized cultural values as much as their parents.",x:[]}]},
+{h:"Special forms of marketing communications",s:[
+{t:"Direct marketing",d:"Popular because of: credit cards as a convenient payment mechanism; dual-income families with money but less time to shop; technology (cable and satellite television reaching specific audiences); the internet. Obstacles: data protection and privacy concerns, high postal rates, limited development of the mailing-list industry.",x:["Visa, American Express and Mastercard earn large revenues from direct-mail offers to cardholders","Nike and Adidas on ESPN (Entertainment and Sports Programming Network) reach almost only sports fans","Business people are reached through CNN (Cable News Network), Fox News or CNBC (Consumer News and Business Channel)","Global B2C (business-to-consumer) e-commerce is projected at about US$6.88 trillion in 2026, roughly 21.1% to 21.8% of retail sales"]},
+{t:"Event sponsorship",d:"A company pays a fee to have its name associated with an event, team, athletic association or sports facility. It can be used where regulations limit advertising.",x:["IOC (International Olympic Committee) and FIFA (Fédération Internationale de Football Association) World Cup deals start at US$100 million","Manchester United's front-of-shirt deal with Qualcomm Snapdragon: £60 million a season","JP Morgan Chase's US Open package: about US$20 million a year","In China, where tobacco advertising is banned, BAT (British American Tobacco) and Philip Morris spent tens of millions sponsoring the Hong Kong–Beijing car rally","Benson & Hedges paid £4 million for a 5-year United Kingdom cricket contract; in 1997 the new Labour government announced it intended to ban tobacco sports sponsorship"]},
+{t:"Product placement",d:"Paying to have a product appear within entertainment content.",x:["Heineken paid US$45 million, one-third of the budget of the James Bond film Skyfall","Coca-Cola's American Idol sponsorship rose from US$10 million to US$60 million"]}]},
+{h:"New media",s:[
+{t:"Web sites by purpose",d:"Promotion sites promote goods and services; content sites provide news and entertainment; transaction sites are cyberspace retail operations where customers buy goods and services.",x:[]},
+{t:"Highest Instagram earners (2026)",d:"Cost per sponsored post and number of followers.",x:["Cristiano Ronaldo US$3.2–3.4 million, 679.7 million followers","Lionel Messi US$2.6–2.7 million, 515.7 million","Selena Gomez US$2.5–2.6 million, 403.9 million","Kylie Jenner US$2.3–2.4 million, 381.3 million","Dwayne Johnson US$2.2–2.3 million, 381.4 million","Ariana Grande US$2.0–2.2 million, 363.1 million","Kim Kardashian US$2.0–2.1 million, 344.1 million"]},
+{t:"Cost of a web presence",d:"A professional, high-performing web presence is a major investment; using the web requires a continuous commitment of capital, technical talent and upkeep.",x:["Target launched its own platform in 2011. Monetary resources: millions for custom infrastructure, servers, supply-chain integration and cloud hosting. Human resources: hundreds of software engineers, user experience and user interface designers, cybersecurity experts and product managers, plus dedicated teams to handle peaks like Black Friday"]}]}
+]},
+
+13:{lead:"Bottom line: build a vertically integrated supply chain serving both manufacturer and distributor; channel design depends on customer, product, environmental and middleman characteristics; manage distributors as long-term partners and fight gray markets deliberately.",
+trivia:"The lecture opens with an image of New York City's open streets and later shows the world's largest shopping malls (2025).",
+H:[
+{h:"Distribution challenges",s:[
+{t:"Country differences",d:"Considerable country differences in distribution systems and expected sales explain the wide range of organizations in international distribution.",x:[]},
+{t:"Physical distribution",d:"Physical distribution combines several modes of transport.",x:["Road to a port or airport → boat or plane to the destination country → road to the customer's premises"]},
+{t:"Vertically integrated marketing system",d:"Product and communications decisions are more glamorous but depend on the chosen channel. The key objective is to build a supply chain to the market: a <b>planned and professionally managed, vertically integrated marketing system</b> incorporating the needs of both manufacturer and distributors.",x:["P&G (Procter & Gamble) and Walmart pioneered co-managed inventory: Walmart shares real-time POS (point-of-sale) data, meeting P&G's need for predictable production and Walmart's need for low storage and no stock-outs; they act as one supply chain unit","Zara owns fabric-dyeing, design hubs and logistics centres and sells only through its own stores, removing friction between manufacturers (long, stable runs) and distributors (fast, trendy updates); it updates store inventory twice a week from real-time data"]}]},
+{h:"Major areas to consider",s:[
+{t:"Selecting intermediaries",d:"Should the firm use indirect or direct channels? Which type of intermediary best serves its needs?",x:[]},
+{t:"Building relationships with intermediaries",d:"Managing and motivating intermediaries matters for firms building a long-term presence and competing on quality service.",x:[]},
+{t:"Varying retail infrastructure",d:"Coordinating strategy across markets where retailing is at different stages of development, and responding to retailers that are themselves globalizing.",x:[]},
+{t:"New forms of distribution",d:"Opportunities from the internet and electronic distribution.",x:[]},
+{t:"Logistics",d:"Evaluating options and building well-managed systems for physically distributing products across markets.",x:[]},
+{t:"Top global retailers (2026)",d:"The National Retail Federation list compiled by Kantar uses points for domestic and international revenue; companies must operate directly in at least three countries, and international direct selling earns the most points.",x:[]}]},
+{h:"Determinants of channel decisions",i:"Four determinants: customer, product, environmental and middleman characteristics.",s:[
+{t:"Customer characteristics",d:"Number, geographic distribution, income, shopping habits and reaction to selling methods vary by country. Generally, the need for multiple intermediaries <b>increases as the number of customers increases</b>.",x:["Japan: over 374,000 wholesalers and 855,000 retailers; wholesalers sell to other wholesalers, and high land prices mean daily orders and many layers","A Belgian shopper buys long-shelf-life goods at hypermarkets for spacious homes; a Japanese shopper visits shops often and relies on stores to hold inventory","Japan's narrow roads and little parking (outside suburbs) mean most people shop on foot"]},
+{t:"Product characteristics",d:"Attributes, degree of standardization, perishability, service needs and unit price shape channel design. High unit price goods often use a company sales force because selling cost is a small share of price and complex features need explanation. Bulky goods need channels minimizing shipping distance and handoffs. Basic industrial products: transport and warehousing are critical; sophisticated industrial products: direct selling and servicing; durable consumer goods: durability and servicing.",x:["Perishables need form utility: in less developed countries vegetables and bread are sold in public markets; in developed countries controlled sales forces check stock freshness","Soft drinks and beer are bulky, and widespread availability is key"]},
+{t:"Environmental characteristics: geography",d:"The general characteristics of the total environment are a major consideration.",x:["China's narrow, winding mountain \"sky roads\": large trucks and farm vehicles in Yunnan, Sichuan and Hunan face sheer drops and hairpin turns to link isolated villages to cities"]},
+{t:"Environmental characteristics: demographics and lifestyle",d:"Lifestyle factors make certain retail formats dominant.",x:["United States supermarkets dominate because of high incomes, large refrigerator-freezers, car ownership, acceptance of frozen food and attitudes to food preparation","Supermarkets fill needs at lower prices than butchers and full-service stores and offer more variety (30,000 to 40,000 SKUs, stock-keeping units), appealing to affluent consumers"]},
+{t:"Environmental characteristics: legal regulations and local practice",d:"Laws may rule out particular channels or intermediaries.",x:["Australia: licensed bottle shops, pubs, clubs and major supermarkets are the legal outlets for alcohol and cigarettes","Some countries prohibit door-to-door selling","Exclusive representation may be seen as restraint of trade; EU (European Union) antitrust authorities have increased scrutiny of exclusive deals","Japanese makers rely on many layers of intermediaries; foreign firms see Japan's distribution system as the most effective non-tariff barrier"]},
+{t:"Middleman characteristics: cherry picking",d:"Middlemen take orders only from manufacturers with established demand, or select only a few choice items from a vendor's line; a serious problem for firms with new products. Manufacturers may bypass cherry pickers with an expensive direct distribution organization, then abandon it for a more cost-effective intermediary system once they have share.",x:["Late 1990s–early 2000s: CompUSA and big-box stores buried Macs at the back and pushed cheap Windows PCs (personal computers); Apple launched Apple Retail Stores in 2001 to control the customer experience","Nike's direct network hit a wall, so it renewed wholesale deals with Macy's and Foot Locker, cutting overhead with bulk shipments"]}]},
+{h:"Modes of transportation",s:[
+{t:"Choosing a mode",d:"Besides geographic proximity, choice depends on cost, time and security. Modes: ocean, air, rail, truck, inland water, pipeline.",x:[]},
+{t:"Rail, truck and inland water",d:"Rail and truck are not a significant part of United States exports except to Canada, but carry large export volumes in Europe.",x:["The Rhine and Danube carry large volumes among the countries they flow through"]},
+{t:"Air transport",d:"No longer confined to emergency supplies, high-value goods and perishables; involves less handling and simpler packing.",x:[]},
+{t:"Time in transit as a hidden cost",d:"Faster delivery lets a facility be used sooner and avoids lost sales.",x:["A West German firm bought 230 hosiery-knitting machines from a United States maker: air US$224 per unit vs ocean US$37.80, but 10 days faster, allowing 207,000 pairs of hosiery that offset the difference"]},
+{t:"Small vs large shipments",d:"Small shipments may go by international parcel post, air parcel post or courier rather than pay high minimum bill-of-lading charges. Larger shipments are charged by weight or measurement; very small ones pay a flat fee because of documentation and handling costs.",x:[]}]},
+{h:"Guidelines in managing overseas distribution",s:[
+{t:"Select distributors; don't let them select you",d:"Get lists from the local chamber of commerce or trade association. Eager distributors may already serve competitors and just want to control the category.",x:[]},
+{t:"Choose distributors that develop markets",d:"Look for distributors able to develop markets, not just those with a few good contacts who bring quick sales. A better partner invests for success and draws on the global company's experience.",x:[]},
+{t:"Treat distributors as long-term partners",d:"Not temporary entry vehicles. Contracts with strong incentives for customer acquisition, new product sales or business development signal a long-term view.",x:[]},
+{t:"Commit money, managers and marketing ideas",d:"Show commitment early, for example by taking a <b>minority equity stake</b> in an independent distributor; the earlier the commitment, the better the relationship.",x:[]},
+{t:"Maintain control over marketing strategy",d:"Lead on which products to sell and how to position them; keep employees on site to monitor performance.",x:[]},
+{t:"Require market and financial data",d:"A distributor's willingness to provide detailed data signals a workable relationship. Distributors are often the company's best or only source of market information.",x:[]},
+{t:"Link national distributors early",d:"Distributors range from excellent to unsatisfactory; letting them communicate spreads ideas (including new designs from individual-market results) and improves overall performance.",x:[]},
+{t:"Terminating middlemen",d:"Reasons: the marketer has set up its own sales subsidiary, or is unsatisfied with performance. Termination can be costly by law.",x:["Colombia: pay 1/12 of the average annual commission or profit over the last 3 years, multiplied by the total years of the contract","European Union (without cause): a goodwill indemnity or damages, typically capped at one year's commission based on average earnings over the previous 5 years"]}]},
+{h:"Global distribution issues",s:[
+{t:"Standardization: process vs program",d:"It may be possible to standardize the <b>process</b> (types and numbers of intermediaries), but the <b>program</b> is harder because culture and tradition shape channels.",x:["P&G (Procter & Gamble) or Unilever may standardize a direct-to-retailer or single-wholesaler process that works in the United States and Europe","In Japan, the Tonya system of layered wholesalers bound by keiretsu ties forced foreign firms to add wholesaler tiers to reach convenience stores, because loyalty outweighs cost-efficiency"]},
+{t:"Gray markets",d:"Unauthorized distributors bypass authorized channels by buying a firm's products in low-price countries and selling them in high-price countries below authorized prices. The goods are <b>genuine</b>, not counterfeit; they differ only in being sold by unauthorized distributors. This cuts legitimate distributors' sales and disrupts pricing and distribution.",x:[]}]},
+{h:"Reactions to gray markets",s:[
+{t:"Do nothing",d:"Customers may switch to a rival brand if they cannot get the product at the lower price; collecting evidence for a lawsuit is costly; some firms hope the problem disappears if it is caused by exchange rates.",x:[]},
+{t:"Seek legal redress",d:"Pursue injunctions or trade rulings, which may still fail.",x:["Seiko won an injunction against Alexander's department store in New York","Duracell complained to the United States ITC (International Trade Commission) about batteries from Belgium; the commission ruled for Duracell, but President Reagan overturned it citing free trade"]},
+{t:"Change marketing mix: product",d:"Localize the product for the market, possible when the market is large enough to keep costs reasonable.",x:["Olympus introduced a camera only for the United States"]},
+{t:"Change marketing mix: price",d:"Narrow the authorized price gap; reduce incentives to overstock with quantity discounts.",x:["Canon A-1 cameras sold to authorized United States retailers at US$396 vs a gray price of US$370; Canon cut to US$362"]},
+{t:"Cut costs",d:"A reactive strategy, compared with proactive product and price moves: cut costs, such as advertising, to limit the profit impact. Dangerous and dependent on competitive conditions.",x:["Hasselblad cut its United States advertising budget by US$100,000"]},
+{t:"Modify relationships with channel members",d:"Use coercion or incentives.",x:["Coercion: Vivitar publicly threatened to cancel contracts with distributors dealing in gray goods","Incentive: Seiko would deal only with retailers that refused to handle gray-market Seiko watches"]}]}
+]},
+
+14:{lead:"Bottom line: exchange rates, tariffs and culture are the pricing factors specific to international marketing. Know the three dumping types, the delivery terms from Ex Works to Ex dock, and the payment-risk ladder.",
+H:[
+{h:"Global pricing",s:[
+{t:"Pricing factors",d:"Cost and supply are always relevant at home and abroad. Factors more applicable to international marketing: <b>exchange rate, tariffs and culture</b>.",x:[]}]},
+{h:"Supply and demand",s:[
+{t:"When supply becomes irrelevant",d:"The supply–price relationship can be altered: highly differentiated products make supply essentially irrelevant, and with a distinct, prestigious image, price becomes secondary to image. Pricing can follow the scarcity principle.",x:["Hermès Birkin and Kelly bags are hand-crafted, rationed and tied to the buyer's spending history; you cannot simply walk in and buy one","The prestige makes the US$10,000 to US$100,000+ price secondary; prices have risen over 20 years and bags resell for multiples of retail"]}]},
+{h:"Cost",s:[
+{t:"What kind of cost",d:"The question is not whether cost is considered but what kind of cost.",x:["Typical international costs: market research, credit checks, business travel, international postage, cable and telephone rates, translation, commissions, training, foreign representatives, consultants, freight forwarders, product modifications, special packaging"]},
+{t:"School 1: export price below home price",d:"The home market gains in overhead by spreading costs over a larger production volume, so the export price can be lower.",x:[]},
+{t:"School 2: cost-plus",d:"Straightforward, but the price can easily end up too high.",x:["Mercedes-Benz used cost-plus and found its costs 30% above Lexus; it now prices according to competition and makes engineers and plant managers meet the market-driven price"]},
+{t:"Floor price",d:"Actual production costs plus foreign marketing costs serve as the floor price. The method is sensitive to local conditions, but full cost may not be adequately covered.",x:["Japanese firms rely on cost-plus pricing to penetrate foreign markets and hold share"]}]},
+{h:"Elasticity and cross-elasticity of demand",s:[
+{t:"Competitor-dependent pricing",d:"Because of elasticity and cross-elasticity, a company usually cannot change or hold its price independently of competitors' actions.",x:["Mid-2024: McDonald's launched a US$5 value meal; with a highly positive cross-elasticity, Burger King answered within days with its US$5 \"Your Way Meal,\" followed by Wendy's and Taco Bell"]},
+{t:"Pricing above the market",d:"Being competitive does not mean pricing at or below market: a superior or unique product, or a desirable image, can command more.",x:["In Japan, United States grain-fed beef sells better than cheaper, leaner Australian and New Zealand grass-fed beef","Sony avoids price wars that could damage its image, but has cut prices when competitors' cuts widened the gap too far"]}]},
+{h:"Other pricing factors",s:[
+{t:"Exchange rate",d:"Generally no impact in domestic marketing but critical internationally. As a rule, the <b>seller bills in a strong currency</b> and the <b>buyer pays in a weak currency</b>.",x:[]},
+{t:"Market share",d:"Even more critical for late entrants because it acts as an entry barrier; without share, a firm cannot reach the volume needed for efficiency.",x:["Microsoft's Windows Phone (2010) entered late against iOS and Android, could not attract enough developers or users (a network effect), and was abandoned after billions in losses"]},
+{t:"Tariffs and distribution costs",d:"When dumping and subsidies are not involved, a product should cost more in the host country than at home to cover tariffs and distribution. Long channels cause price escalation, often without matching efficiency.",x:["Dense clusters of tiny Japanese shops required tertiary wholesalers to deliver small batches daily, so consumers paid double the factory price"]},
+{t:"Culture",d:"In the United States retailers usually charge all buyers the same price under similar conditions; in most other countries flexible or negotiated prices are common, and buyers and sellers may haggle for hours.",x:[]},
+{t:"Inflation",d:"Prices must be adjusted periodically for inflation. Problems: government price controls; catalogue houses cannot keep printed prices or reprint often; installment plans add complexity; inefficient banking may delay payment 2 to 3 months, too risky when inflation is high.",x:["Argentina 1985: supermarkets changed prices twice a day; restaurants marked prices in pencil"]}]},
+{h:"Dumping",s:[
+{t:"Definition",d:"A form of price discrimination: charging different prices for the same product in similar markets, so imports sell at prices low enough to hurt local producers.",x:["Late 2010s: Chinese solar firms sold panels in the United States below Asian prices; several United States producers went bankrupt or halted production"]},
+{t:"Sporadic dumping",d:"A manufacturer with unsold, distressed inventory avoids a home price war by dumping the excess abroad in a market where the product is not normally sold. Alternatives: destroy excess supplies, or cut losses by selling at any price.",x:["Asian farmers dump small chickens in the sea or burn them"]},
+{t:"Predatory dumping",d:"More permanent than sporadic: selling at a loss to gain market access and drive out competition, then using the monopoly position to raise prices.",x:["Overseas steel producers undercutting local prices until domestic mills shut, then raising prices","Domestic cousin (predatory pricing): Uber and Lyft used venture capital to subsidize fares and beat medallion taxis, then raised prices through surge and algorithmic pricing"]},
+{t:"Persistent dumping",d:"The most permanent type: consistently lower prices in one market than in others, reflecting differences in overhead and demand. It benefits foreign consumers but hurts local ones.",x:["Japan kept consumer electronics prices high at home, where there was no foreign competition, but lowered prices in the United States to gain share"]}]},
+{h:"Pricing objectives and strategies",s:[
+{t:"Skimming (profit-based)",d:"Introducing at premium prices to early adopters, then lowering. Problems: small share makes the firm vulnerable to local competition; maintaining quality needs many resources (promotion, after-sales service) and a visible local presence; gray marketing (parallel importing) occurs if the product is cheaper at home or elsewhere.",x:["Apple launches each flagship iPhone at top prices, then cuts the older model by about US$100 when the next generation arrives"]},
+{t:"Penetration (sales-based)",d:"Using price as a competitive weapon to gain position; often set by cost leaders. Deliberately low prices stimulate market growth and capture share. Requires mass markets, price-sensitive customers and falling unit costs through economies of scale (experience-curve effects).",x:["Xiaomi entered India and global markets with high-spec phones at hardware-cost margins for budget buyers; huge volume cut component costs and built an ecosystem for software and ads"]},
+{t:"Motives for low foreign prices",d:"Intense local competition; lower local incomes; exporting treated as a marginal activity to bring in as much extra revenue as possible.",x:[]}]},
+{h:"Terms of sale (delivery terms)",i:"Seller's responsibility increases from Ex Works to Ex dock.",s:[
+{t:"EXW (Ex Works)",d:"The quoted price applies at a specified point of origin (factory, warehouse, plantation); the buyer is responsible for all charges from that point.",x:[]},
+{t:"FAS (Free Alongside Ship)",d:"The seller delivers the goods alongside, not on board, the carrier at the point of shipment; the <b>buyer pays for loading</b> onto the ship.",x:[]},
+{t:"FOB (Free On Board)",d:"The seller's responsibility and liability end only when goods are actually placed aboard the ship. Frequently misused; it means goods must be loaded on board and the <b>buyer pays freight</b>.",x:[]},
+{t:"C&F (Cost and Freight)",d:"The seller's liability ends when goods are loaded or in the carrier's custody at the export dock. The seller pays all transport to the named destination, <b>excluding insurance</b>, which is the buyer's obligation.",x:[]},
+{t:"CIF (Cost, Insurance and Freight)",d:"Risk of loss passes to the buyer once goods pass the ship's rail. The seller pays transport to the destination port <b>including insurance</b>.",x:[]},
+{t:"Ex dock",d:"\"From the import dock\": goes beyond CIF; the seller covers the cost of goods and all costs to place them on the dock at the overseas destination, <b>with import duty paid</b>.",x:[]}]},
+{h:"Terms of payment",s:[
+{t:"Cash in advance",d:"The exporter is paid before shipment, minimizing risk and financial cost (no collection risk, no interest cost on receivables).",x:[]},
+{t:"Letter of credit (LC)",d:"A bank pays a specified amount on presentation of the documents stipulated in the letter of credit.",x:[]},
+{t:"Consignment",d:"The exporter keeps title until the importer sells the goods; the exporter's financial burden and risk are at their greatest. Usually used with the company's own subsidiaries.",x:[]},
+{t:"Risk ladder",d:"Seller's view, least to most risky (low risk/low trust to high risk/high trust). The buyer's ranking is the reverse.",x:["Cash in advance → confirmed letter of credit → letter of credit → documents against payment → documents against acceptance → open account → consignment","Most advantageous to the buyer: consignment and open account. Least advantageous to the buyer: confirmed letter of credit and cash in advance"]}]},
+{h:"Pricing across countries",s:[
+{t:"Price standardization",d:"A fixed world price set at headquarters and applied in all markets after accounting for exchange rates and regulation. Low-risk; no attempt to respond to local conditions, so no effort to maximize profits.",x:[]},
+{t:"Price differentiation",d:"Each local subsidiary or partner (agent, distributor) sets the price it sees as best for local conditions, with no coordination. Large differences in adjacent markets can hurt the firm's image and encourage parallel importing and gray markets.",x:["BMW (Bayerische Motoren Werke) and Mercedes-Benz cars bought cheaply in Europe or favourable-exchange-rate countries were parallel imported into Japan and North America and sold below official prices"]},
+{t:"Spotify individual plan prices",d:"An illustration of prices differing by country (US$ per month).",x:["1 Nigeria 1.04; 2 Egypt 1.44; 3 Turkey 1.46; 4 India 1.59; 5 Bangladesh 1.79; 6 Ghana 1.99; 7 Vietnam and Sri Lanka 2.47; 8 Argentina 2.51; 9 Kenya 2.62; 10 Philippines 2.96"]}]}
+]},
+
+15:{lead:"Bottom line: no traditional structure fits today's global firm; the shared trend is greater decentralization. Leaders must codify the vision and secure commitment; corporate social responsibility asks \"which society?\"",
+H:[
+{h:"Many roads lead to globalization",i:"The rules for doing business globally are changing, and companies reorganize or reconfigure to meet new levels of competitiveness.",s:[
+{t:"AirAsia",d:"Transforming into a travel technology company by working with Google Cloud to integrate ML (machine learning) and AI (artificial intelligence) into every part of the business and culture.",x:["airasia.com: a one-stop digital travel platform for flights, accommodation, tours, ground transport and entertainment","BigLife: a lifestyle site like Kayak, Tripadvisor, Groupon and eBay rolled into one"]},
+{t:"Procter & Gamble's structure",d:"GBUs (Global Business Units) are used when worldwide customers react to a product the same way; MDOs (Market Development Organizations) when preferences differ or competition is heavy, organized by product line within each country. GBS (Global Business Services) provide business technology services; CFs (Corporate Functions) maintain quality. The structure lets P&G \"think globally\" (Global Business Units) and \"act locally\" (Market Development Organizations).",x:["The Fabric & Home Care Global Business Unit owns chemical formulation and enzyme innovation; regional Market Development Organizations adapt to local habits: powders for cold-water hand-washing in Asia and Latin America, liquid pods for high-efficiency machines in North America and Europe"]},
+{t:"Novartis",d:"Reconfigured four global businesses into five in 2016 by splitting the Pharmaceuticals division into Oncology and Pharmaceuticals.",x:[]},
+{t:"Bausch & Lomb",d:"Revamped its international structure to better coordinate central activities without losing touch locally.",x:["Its CEO (chief executive officer): \"Global coordination is essential, but in a way that maintains the integrity of the foreign subsidiaries.\""]}]},
+{h:"Organizing the global effort",s:[
+{t:"Three factors sought regardless of structure",d:"A single locus for direction and control; greater emphasis on functional strategies instead of business-by-business ones; a simple line organization based on a more decentralized network of local companies.",x:[]},
+{t:"Locus of decision",d:"Where, by whom and how decisions are made is a major element of organizational strategy. Policy must state which decisions are made at corporate headquarters, international headquarters, regional, national or local levels.",x:["A tactical decision applying to several countries → regional level","A tactical decision applying to one country → national level"]},
+{t:"Centralized, regionalized and decentralized patterns",d:"The three organizational patterns.",x:[]},
+{t:"Advantages of centralization",d:"Experts available at one location; a high degree of control over planning and implementation; centralization of all records and information.",x:[]},
+{t:"Disadvantage of decentralization",d:"Partial loss of control for the parent company: competent managers get full responsibility for national or regional operations but lack a broad company view.",x:[]},
+{t:"Trend toward decentralization",d:"No traditional plan is adequate for a global enterprise seeking global economies of scale with local flexibility and market knowledge. Firms are experimenting, but greater decentralization of decisions is common to all.",x:[]}]},
+{h:"Leadership",s:[
+{t:"Codifying the vision",d:"The leader's global vision must be codified and clarified for all members, but spelling out a vision is different from securing commitment to it throughout the organization.",x:["Percy Barnevik, chairman of ABB (Asea Brown Boveri), wrote a 55-page manual to coordinate local operations with global strategy: if that \"bible\" works well, \"you get a competitive edge... which is very, very difficult to copy\"","Levi Strauss posts an aspirations statement reflecting chairman and CEO (chief executive officer) Robert Haas's vision in every facility, spelling out a values-based formula for profit and a better world"]},
+{t:"Ethics as the trump card at Levi's",d:"Levi's puts ethics ahead of commercial appeal while staying sensitive to local economic realities.",x:["VP (Vice President) for Corporate Marketing David Schmidt: \"when ethical issues collide with commercial appeal... ethical issues precede all others\"","Levi's resumed manufacturing in China in 1998 once suppliers could meet its criteria for fair treatment of workers","It strictly enforces ILO (International Labour Organization) standards prohibiting child labour (under 14)","In Bangladesh, some child workers were sole breadwinners; Levi's paid their wages while they returned to school and planned to rehire them at 14"]}]},
+{h:"Ethics, social responsibility and social responsiveness",s:[
+{t:"Steward of reputation",d:"Today's executive must be a proactive steward of the company's reputation, understanding and responding to the concerns and interests of many stakeholders.",x:[]},
+{t:"Resistance to globalization",d:"Forces restraining the growth of global business.",x:["Cultural imperialism: the French backlash against McDonald's","Loss of jobs from offshoring and outsourcing: the United States furniture industry","Distrust of global institutions: anti-WTO (World Trade Organization) protesters in Hong Kong"]},
+{t:"Accusations in developing countries",d:"Globalization opponents accuse companies of undermining local cultures; placing intellectual property rights ahead of human rights; promoting unhealthy diets and unsafe food technologies; pursuing unsustainable consumption. Other issues: environmental degradation and labour exploitation.",x:[]},
+{t:"Corporate social responsibility (CSR)",d:"To address these issues, global companies must conduct business ethically, guided by moral principles that distinguish right from wrong.",x:["Jack Welch, former CEO (chief executive officer) of General Electric: the \"mirror test\": can you look in the mirror every day and feel proud of what you are doing?","Johnson & Johnson's ethics statement, Our Credo (first introduced in 1945), translated into dozens of languages"]},
+{t:"Which society?",d:"For a global company, acting in \"society's best interests\" raises the question: the home-country market, other developed countries, or developing countries?",x:["Late 1990s: the United States threatened trade sanctions against Bangladesh's garment industry over child labour; thousands of children lost jobs and their plight worsened. Whose interests were served?"]},
+{t:"Multinational vs global firms",d:"Companies are at different stages of evolution: a multinational firm may rely on country managers to address CSR (corporate social responsibility) issues ad hoc, while a global firm may create a policy at headquarters.",x:[]}]},
+{h:"Other developments: convergence",s:[
+{t:"Convergence",d:"The coming together of previously separate industries and product categories.",x:["Sony began as a consumer electronics company (transistor radios, Trinitron television, video cassette recorders, Walkman). Its acquisitions of a record company and a film studio were <b>not</b> convergence because they came early in the digital revolution, when those were still separate industries","Today Sony is in the \"bits\" business: digitizing and distributing sound, images and data, competing with Dell, Kodak and Nokia","Because of convergence, Kodak competes with Gateway and HP (Hewlett-Packard), and with telecommunications firms whose phone cameras post photos to the web"]}]}
+]}
+};
+
+// GROUPS[lecture] = array per heading; each group: [title, fromSubTitleOrNull, [kid sub titles]]
+const GROUPS={
+8:[
+ [["Classification of entry modes","Three major strategies",[]]],
+ [["How exporting starts","Triggers of exporting",[]],["Indirect exporting","Indirect exporting",["Domestic purchasing","Export management company (EMC) or export house (EH)","Piggybacking","Consortia"]],["Direct exporting","Direct exporting",["Direct marketing (a variant of direct exporting)","Establishing a sales office in the overseas market"]],["Licensing","Licensing",[]],["Franchising","Franchising",["Product and trade name franchising","Business format \"package\" franchising","Questions to ask before expanding overseas","Franchising in China"]]],
+ [["Foreign direct investment (FDI)","Foreign direct investment (FDI)",[]],["Forms of foreign direct investment",null,["Joint venture","Acquisition","Greenfield operation"]]],
+ [["Contract manufacturing","Contract manufacturing",["Cooperative manufacture"]],["Strategic alliances","Strategic alliances",[]],["Countertrade","Countertrade",["Barter","Counterpurchase","Buy-back","Offset"]]],
+ [["Control vs resource commitment trade-off","Control vs resource commitment trade-off",[]]]
+],
+9:[
+ [["The national diamond","The national diamond",[]]],
+ [["Five categories of factor resources",null,["Human resources","Physical resources","Knowledge resources","Capital resources","Infrastructure resources"]],["How factor advantage is created and sustained",null,["Selective factor disadvantages","Factor mobility"]]],
+ [["Characteristics of home demand",null,["Composition of home demand","Size and pattern of growth","Rapid home market growth","Push or pull into foreign countries"]]],
+ [["Related and supporting industries","Related and supporting industries",[]]],
+ [["Domestic rivalry","Domestic rivalry",["Rivalry pushes firms abroad"]],["Management styles and structure","Management styles and structure",[]]],
+ [["Chance","Chance",[]],["Government","Government",[]]],
+ [["Broad market strategies",null,["Cost leadership (broad market)","Differentiation (broad market)"]],["Narrow target strategies",null,["Cost focus (narrow target)","Focused differentiation (narrow target)"]]],
+ [["Kim and Mauborgne's study","Kim and Mauborgne's study",[]],["Red ocean","Red ocean",[]],["Blue ocean","Blue ocean",["Value innovation"]]]
+],
+10:[
+ [["The model","The model",["The video cassette recorder (VCR) history"]],["The trade cycle as a trap","The trade cycle as a trap",[]],["Validity of the international product life cycle (IPLC)","Validity of the international product life cycle (IPLC)",[]]],
+ [["Keeping costs competitive",null,["Cost advantage and labour costs","Dropping features buyers don't value","Local manufacturing as entry and springboard","Outsourcing"]],["Staying ahead of imitators",null,["Moving to sophisticated models at maturity","Making your system the industry standard"]]],
+ [["Pricing across the cycle",null,["Premium price at introduction","Adjusting price downward later","Imitation risk","The last stage"]]],
+ [["Promoting the innovation",null,["Non-price promotion from the outset","Start premium, trade down later","Differentiation and image"]]],
+ [["Defending the market",null,["Strong dealer network as defence","Invite the enemy in"]],["Final-stage distribution",null,["Become a specialist","Add features and services"]]],
+ [["What standardization means","Definition",[]],["Arguments for standardization","Arguments for standardization",[]],["Obstacles to uniformity","Obstacles to uniformity",[]]],
+ [["Mandatory adaptation","Mandatory adaptation",["Government regulation","Electrical current standards","Measurement systems","Operating systems"]],["Optional product modification","Optional product modification",["Physical distribution","Local use conditions: climate","Local use conditions: space","Consumer demographics and physical appearance","User's habits","Price and income","Historical preference, local customs and culture"]]],
+ [["Branding","Branding",["Branding and premium pricing","Prerequisites for branding"]],["Selecting and modifying brand names",null,["Avoiding negative connotations","Translation","Transliteration","Transparency"]]]
+],
+11:[
+ [["Global figures","Global figures",[]],["Primary growth drivers",null,["Digitally deliverable services","Digitization and AI (artificial intelligence)","Travel and tourism resurgence","Corporate outsourcing and professional services","The \"servicification\" of manufacturing"]]],
+ [["Development and services","Development and services",["Services exports from poor countries"]],["Leading exporters and importers (2026)","Leading exporters and importers (2026)",[]]],
+ [["Economic environment",null,["Exchange rates and economic conditions","Competition"]],["Legal environment",null,["Non-tariff barriers","Outright bans"]]],
+ [["The service offer",null,["Defining the service broadly","Adapting services","Flexibility of service providers"]],["Price",null,["Competitive pricing"]]],
+ [["Preference for full control","Preference for full control",["Shared control for low asset specificity","Acquisition plus management contract"]]],
+ [["Delivery and infrastructure",null,["Delivery","Infrastructure requirements"]],["Government and location",null,["Greater protectionism","Economies of location"]],["Measurement",null,["Quantifying services trade"]]],
+ [["Why services are more culturally sensitive","Why services are more culturally sensitive",[]],["Cultural dimensions of the service encounter",null,["Uncertainty avoidance and time orientation","High-context vs low-context cultures"]]],
+ [["Standardization of services","Standardization of services",[]]]
+],
+12:[
+ [["Advertising facts","Advertising facts",[]]],
+ [["Language and culture",null,["Language differences","Sociocultural differences"]],["Economy and media",null,["Economic differences","Media infrastructure"]],["Law and competition",null,["Legal and regulatory conditions","Competitive differences"]]],
+ [["Effect on image","Effect on image",[]],["Ways to convey country of origin","Ways to convey country of origin",[]],["How country image forms",null,["Halo construct","Summary construct"]]],
+ [["Deciding on a global approach","Deciding on a global approach",["Benefits of standardization"]],["Where standardization works best",null,["Luxury goods","Youth market"]]],
+ [["Direct marketing","Direct marketing",[]],["Event sponsorship","Event sponsorship",[]],["Product placement","Product placement",[]]],
+ [["Web sites by purpose","Web sites by purpose",[]],["Influencers",null,["Highest Instagram earners (2026)"]],["Cost of a web presence","Cost of a web presence",[]]]
+],
+13:[
+ [["Country differences","Country differences",["Physical distribution"]],["Vertically integrated marketing system","Vertically integrated marketing system",[]]],
+ [["Channel and relationship decisions",null,["Selecting intermediaries","Building relationships with intermediaries"]],["Retail, new forms and logistics",null,["Varying retail infrastructure","New forms of distribution","Logistics"]],["Top global retailers (2026)","Top global retailers (2026)",[]]],
+ [["Customer characteristics","Customer characteristics",[]],["Product characteristics","Product characteristics",[]],["Environmental characteristics",null,["Environmental characteristics: geography","Environmental characteristics: demographics and lifestyle","Environmental characteristics: legal regulations and local practice"]],["Middleman characteristics",null,["Middleman characteristics: cherry picking"]]],
+ [["Choosing a mode","Choosing a mode",["Rail, truck and inland water","Air transport"]],["Cost considerations",null,["Time in transit as a hidden cost","Small vs large shipments"]]],
+ [["Choosing distributors",null,["Select distributors; don't let them select you","Choose distributors that develop markets"]],["Building the relationship",null,["Treat distributors as long-term partners","Commit money, managers and marketing ideas","Maintain control over marketing strategy","Require market and financial data","Link national distributors early"]],["Terminating middlemen","Terminating middlemen",[]]],
+ [["Standardization: process vs program","Standardization: process vs program",[]],["Gray markets","Gray markets",[]]],
+ [["Passive and legal responses",null,["Do nothing","Seek legal redress"]],["Marketing mix responses",null,["Change marketing mix: product","Change marketing mix: price","Cut costs"]],["Channel responses",null,["Modify relationships with channel members"]]]
+],
+14:[
+ [["Pricing factors","Pricing factors",[]]],
+ [["When supply becomes irrelevant","When supply becomes irrelevant",[]]],
+ [["What kind of cost","What kind of cost",[]],["Cost-based pricing approaches",null,["School 1: export price below home price","School 2: cost-plus","Floor price"]]],
+ [["Competitor-dependent pricing","Competitor-dependent pricing",["Pricing above the market"]]],
+ [["International-specific factors",null,["Exchange rate","Tariffs and distribution costs","Culture"]],["Market conditions",null,["Market share","Inflation"]]],
+ [["What dumping is","Definition",[]],["Types of dumping",null,["Sporadic dumping","Predatory dumping","Persistent dumping"]]],
+ [["Profit-based objectives",null,["Skimming (profit-based)"]],["Sales-based objectives",null,["Penetration (sales-based)","Motives for low foreign prices"]]],
+ [["Seller's responsibility ends at origin or export port",null,["EXW (Ex Works)","FAS (Free Alongside Ship)","FOB (Free On Board)"]],["Seller pays transport to the destination",null,["C&F (Cost and Freight)","CIF (Cost, Insurance and Freight)","Ex dock"]]],
+ [["Payment methods",null,["Cash in advance","Letter of credit (LC)","Consignment"]],["Risk ladder","Risk ladder",[]]],
+ [["Pricing approaches",null,["Price standardization","Price differentiation"]],["Price differences in practice",null,["Spotify individual plan prices"]]]
+],
+15:[
+ [["Company examples",null,["AirAsia","Novartis","Bausch & Lomb"]],["Procter & Gamble's structure","Procter & Gamble's structure",[]]],
+ [["Organizational trends",null,["Three factors sought regardless of structure","Trend toward decentralization"]],["Locus of decision","Locus of decision",[]],["Centralized, regionalized and decentralized patterns","Centralized, regionalized and decentralized patterns",["Advantages of centralization","Disadvantage of decentralization"]]],
+ [["Codifying the vision","Codifying the vision",[]],["Ethics as the trump card at Levi's","Ethics as the trump card at Levi's",[]]],
+ [["Steward of reputation","Steward of reputation",[]],["Resistance to globalization","Resistance to globalization",["Accusations in developing countries"]],["Corporate social responsibility (CSR)","Corporate social responsibility (CSR)",["Which society?","Multinational vs global firms"]]],
+ [["Convergence","Convergence",[]]]
+]
+};
+
 const TITLES={8:"Global market entry strategies",9:"Strategic elements and national competitive advantage",10:"Global product and brand decisions",11:"Global services marketing",12:"Global marketing communications decisions",13:"Global marketing channels and distribution",14:"Global pricing decisions",15:"Leading, organizing and controlling the global marketing effort"};
 const SHORT={8:"Entry strategies",9:"Competitive advantage",10:"Product & brand",11:"Services",12:"Communications",13:"Channels",14:"Pricing",15:"Organizing"};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const S={};let cur=8,wrongOnly=false;
+
+function bodyOf(s){return `<details class="d" open><summary><span class="st">Definition</span></summary><div>${s.d}</div></details>`+
+ (s.x&&s.x.length?`<details class="x" open><summary><span class="st">Examples</span></summary><ul>${s.x.map(x=>`<li>${x}</li>`).join("")}</ul></details>`:"")+
+ (s.n?`<div class="trap"><strong>Trap:</strong> ${s.n}</div>`:"")}
+function buildPanels(){
+  const out=Object.keys(NOTES).map(l=>{const N=NOTES[l];
+    const hs=N.H.map((h,i)=>{const by={};h.s.forEach(x=>by[x.t]=x);const G=GROUPS[l][i];
+      return `<details class="h"><summary><span class="st">${h.h}</span><span class="cnt">${G.length} subcategor${G.length>1?"ies":"y"}</span></summary><div class="hb">
+${h.i?`<p class="hint">${h.i}</p>`:""}
+${G.map(g=>{const f=g[1]?by[g[1]]:null,kids=g[2].map(t=>by[t]);
+ return `<details class="g"><summary><span class="st">${g[0]}</span>${kids.length?`<span class="cnt">${kids.length} topic${kids.length>1?"s":""}</span>`:""}</summary><div class="gb">
+${f?bodyOf(f):""}${kids.map(k=>`<details class="s"><summary><span class="st">${k.t}</span></summary><div class="sb">${bodyOf(k)}</div></details>`).join("")}
+</div></details>`}).join("")}</div></details>`}).join("");
+    return `<div class="panel" data-l="${l}">
+<div class="jump"><a href="#notes-${l}">Notes</a><a href="#exam-${l}">Go to Lecture ${l} exam</a></div>
+<section class="lec" id="notes-${l}">
+<h2><span>${l}</span> ${TITLES[l]}</h2>
+<p class="lead">${N.lead}</p>${N.trivia?`<p class="lead">${N.trivia}</p>`:""}
+<p class="legend">Heading → subcategory → sub-subcategory → definition and examples. Tap any line to open or close it.</p>
+<div class="tools"><button class="btn" data-act="open">Expand all</button><button class="btn" data-act="outline">Outline only</button><button class="btn" data-act="close">Collapse all</button></div>
+${hs}
+</section></div>`}).join("");
+  $("#panels").innerHTML=out;
+  $("#panels").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;
+    const sec=b.closest("section"),act=b.dataset.act;
+    sec.querySelectorAll("details.h,details.g").forEach(d=>d.open=act!=="close");
+    sec.querySelectorAll("details.s").forEach(d=>d.open=act==="open");
+    sec.querySelectorAll("details.d,details.x").forEach(d=>d.open=true);
+  });
+}
 function make(l){
   S[l]={
     tf:TF.filter(q=>q[0]===l).map(q=>({type:"tf",q:q[1],opts:["True","False"],c:q[2]?0:1,e:q[3],pick:null})),
@@ -864,7 +969,7 @@ $("#qs").addEventListener("click",e=>{
   it.pick=+b.dataset.j;render();
   const nb=document.querySelector(`.q[data-key="${key}"]`);if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y);
 });
-$("#tabs").innerHTML=Object.keys(TITLES).map(l=>`<button class="tab" role="tab" data-l="${l}" aria-selected="false">Lecture ${l}<small>${esc(SHORT[l])}</small></button>`).join("");
+$("#tabs").innerHTML=Object.keys(TITLES).map(l=>`<button class="tab" role="tab" data-l="${l}" aria-selected="false" title="Lecture ${l}: ${esc(TITLES[l])}">Lecture ${l}<small>${esc(SHORT[l])}</small></button>`).join("");
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;location.hash="L"+b.dataset.l});
 $("#wrongOnly").onclick=e=>{wrongOnly=!wrongOnly;e.currentTarget.setAttribute("aria-pressed",wrongOnly);e.currentTarget.textContent=wrongOnly?"Show all items":"Show only my mistakes";render()};
 $("#reveal").onclick=()=>{const s=S[cur];[...s.tf,...s.mc].forEach(it=>{if(it.pick===null)it.pick=-1});render()};
@@ -885,7 +990,8 @@ function route(){
   else window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);
-show(8);route();
+buildPanels();show(8);route();
+const setTb=()=>document.documentElement.style.setProperty("--tb",document.querySelector(".tabbar").offsetHeight+"px");setTb();addEventListener("resize",setTb);
 }
 </script>
 </body>
